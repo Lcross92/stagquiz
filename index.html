@@ -26,6 +26,7 @@
       max-width: 480px;
       margin: 0 auto;
       padding: 14px 14px 20px;
+      position: relative;
     }
 
     /* ── Header ── */
@@ -33,6 +34,7 @@
       text-align: center;
       padding: 8px 0 4px;
       margin-bottom: 4px;
+      position: relative;
     }
     .header h1 {
       font-size: 1.25rem;
@@ -46,6 +48,24 @@
     }
     .header p { font-size: 0.7rem; color: #4b5563; margin-top: 2px; letter-spacing: 1px; text-transform: uppercase; }
 
+    .gear-btn {
+      position: absolute;
+      top: 6px;
+      right: 0;
+      background: #111827;
+      border: 1px solid #1f2937;
+      color: #6b7280;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .gear-btn:active { filter: brightness(1.4); }
+
     /* ── Progress ── */
     .progress-wrap { margin: 10px 0 14px; }
     .progress-label { font-size: 0.75rem; color: #6b7280; text-align: center; margin-bottom: 6px; font-weight: 600; }
@@ -56,6 +76,20 @@
       background: linear-gradient(90deg, #5b21b6, #a78bfa);
       transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
+    /* ── Turn banner ── */
+    .turn-banner {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      border: 1px solid #4338ca;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #c7d2fe;
+      margin-bottom: 12px;
+    }
+    .turn-banner b { color: #fff; }
 
     /* ── Card ── */
     .card {
@@ -104,7 +138,6 @@
     .p-title { font-size: 2rem; font-weight: 900; letter-spacing: -0.5px; line-height: 1; }
     .p-emoji { font-size: 1.8rem; margin-top: 8px; line-height: 1; display: block; }
 
-    /* Punishment colour themes */
     .p-1f  { background: #052e16; border: 2px solid #166534; }
     .p-1f  .p-eyebrow, .p-1f  .p-title { color: #4ade80; }
     .p-2f  { background: #431407; border: 2px solid #9a3412; }
@@ -150,7 +183,7 @@
     /* ── Question ── */
     .q-section { display: flex; flex-direction: column; gap: 10px; }
     .type-label { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: #4b5563; }
-    .q-text { font-size: 1.25rem; font-weight: 700; line-height: 1.5; color: #f3f4f6; }
+    .q-text { font-size: 1.2rem; font-weight: 700; line-height: 1.5; color: #f3f4f6; }
     .options { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
     .opt {
       background: #111827;
@@ -182,7 +215,7 @@
       animation: cardIn 0.2s ease;
     }
     .answer-label { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: #4ade80; margin-bottom: 6px; }
-    .answer-text { font-size: 1.35rem; font-weight: 800; color: #ecfdf5; line-height: 1.4; }
+    .answer-text { font-size: 1.3rem; font-weight: 800; color: #ecfdf5; line-height: 1.4; }
 
     /* ── Buttons ── */
     .btn {
@@ -199,19 +232,21 @@
       -webkit-font-smoothing: antialiased;
     }
     .btn:active { transform: scale(0.96); filter: brightness(0.9); }
+    .btn:disabled { opacity: 0.4; }
     .btn-accept  { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; }
     .btn-reveal  { background: linear-gradient(135deg, #0369a1, #0c4a6e); color: #fff; }
     .btn-next    { background: linear-gradient(135deg, #15803d, #166534); color: #fff; }
+    .btn-danger  { background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #fff; }
     .btn-ghost   {
       background: transparent;
       border: 1px solid #1f2937;
-      color: #4b5563;
-      font-size: 0.78rem;
-      padding: 11px;
-      margin-top: 8px;
+      color: #9ca3af;
+      font-size: 0.85rem;
+      padding: 13px;
       border-radius: 12px;
     }
     .btn-ghost:active { filter: brightness(1.3); }
+    .btn-sm { padding: 12px 16px; font-size: 0.85rem; }
 
     /* ── Finished screen ── */
     .finished {
@@ -230,6 +265,109 @@
     .finished-title { font-size: 2rem; font-weight: 900; color: #a78bfa; }
     .finished-sub { font-size: 0.95rem; color: #6b7280; line-height: 1.7; }
     .finished-btns { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 300px; }
+
+    /* ── Setup screen ── */
+    .setup {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      gap: 18px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .setup-title { font-size: 1.6rem; font-weight: 900; text-align: center; color: #a78bfa; margin-bottom: 4px; }
+    .setup-sub { font-size: 0.85rem; color: #6b7280; text-align: center; margin-bottom: 10px; line-height: 1.5; }
+    .input-row { display: flex; gap: 8px; }
+    .text-input {
+      flex: 1;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: #f3f4f6;
+    }
+    .text-input:focus { outline: none; border-color: #7c3aed; }
+    .add-btn {
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 20px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .player-list { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; }
+    .player-chip {
+      background: #1e1b4b;
+      border: 1px solid #4338ca;
+      color: #c7d2fe;
+      border-radius: 999px;
+      padding: 8px 10px 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .player-chip button {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #c7d2fe;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .empty-hint { color: #374151; font-size: 0.85rem; font-style: italic; padding: 8px 0; }
+
+    /* ── Settings screen ── */
+    .settings {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .settings-header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .back-btn {
+      background: #111827;
+      border: 1px solid #1f2937;
+      color: #d1d5db;
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .settings-title { font-size: 1.2rem; font-weight: 900; color: #f3f4f6; }
+    .settings-card {
+      background: #0f0f1e;
+      border: 1px solid #1e1e3a;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .settings-card h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: #6b7280; margin-bottom: 10px; }
+    .stat-row { display: flex; justify-content: space-between; font-size: 0.95rem; color: #d1d5db; padding: 6px 0; }
+    .stat-row b { color: #f3f4f6; }
+    .settings-players { display: flex; flex-wrap: wrap; gap: 6px; }
+    .settings-chip {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      color: #d1d5db;
+      font-weight: 600;
+    }
+    .danger-zone { display: flex; flex-direction: column; gap: 10px; }
+    .danger-hint { font-size: 0.78rem; color: #6b7280; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -237,9 +375,9 @@
 <script type="text/babel">
 
 // ════════════════════════════════════════════════════════════════
-//  🍺 STAG DO QUIZ — QUESTION DATASET
+//  🍺 STAG DO QUIZ — QUESTION DATASET (200 CARDS)
 //  Edit your questions below. Each card has:
-//    punishment  : "1 finger" | "2 fingers" | "3 fingers" | "Shot" | "Down your drink"
+//    punishment  : "1 finger" | "2 fingers" | "3 fingers" | "shot" | "down your drink"
 //    category    : display string
 //    type        : "open" | "true-false" | "multiple-choice"
 //    question    : the question text
@@ -248,868 +386,221 @@
 // ════════════════════════════════════════════════════════════════
 const QUESTIONS = [
 
-  // ── PORTUGUESE FOOTBALL (8 cards) ──────────────────────────────
-  {
-    id: 1,
-    punishment: "1 finger",
-    category: "Portuguese Football",
-    type: "open",
-    question: "Who is Portugal's all-time top international goal scorer?",
-    answer: "Cristiano Ronaldo"
-  },
-  {
-    id: 2,
-    punishment: "1 finger",
-    category: "Portuguese Football",
-    type: "true-false",
-    question: "True or False: Cristiano Ronaldo began his senior club career at Sporting CP before moving to Manchester United.",
-    answer: "TRUE — he came through the Sporting CP academy and played one season for the first team before joining United in 2003."
-  },
-  {
-    id: 3,
-    punishment: "2 fingers",
-    category: "Portuguese Football",
-    type: "open",
-    question: "In what year did Portugal win their first major international tournament?",
-    answer: "2016 — Euro 2016, beating France 1–0 in the final in Paris."
-  },
-  {
-    id: 4,
-    punishment: "2 fingers",
-    category: "Portuguese Football",
-    type: "multiple-choice",
-    question: "What year did Porto last win the UEFA Champions League?",
-    options: ["2000", "2002", "2004", "2006"],
-    answer: "2004 — managed by José Mourinho, beating Monaco 3–0 in the final."
-  },
-  {
-    id: 5,
-    punishment: "2 fingers",
-    category: "Portuguese Football",
-    type: "open",
-    question: "Who was the manager of Portugal when they won Euro 2016?",
-    answer: "Fernando Santos"
-  },
-  {
-    id: 6,
-    punishment: "2 fingers",
-    category: "Portuguese Football",
-    type: "open",
-    question: "What famous nickname was given to Portuguese legend Eusébio?",
-    answer: "The Black Panther"
-  },
-  {
-    id: 7,
-    punishment: "down your drink",
-    category: "Portuguese Football",
-    type: "multiple-choice",
-    question: "How many goals did Eusébio score at the 1966 World Cup — making him the tournament's top scorer?",
-    options: ["6", "7", "9", "11"],
-    answer: "9 goals — a record that stood for decades. DRINK UP!"
-  },
-  {
-    id: 8,
-    punishment: "3 fingers",
-    category: "Portuguese Football",
-    type: "true-false",
-    question: "True or False: José Mourinho was born in Portugal.",
-    answer: "TRUE — he was born in Setúbal, Portugal, in 1963."
-  },
+  // ══════════════ CHELSEA & FOOTBALL (1–40) ══════════════
+  { id: 1, punishment: "1 finger", category: "Chelsea & Football", type: "open", question: "What is Chelsea's home stadium called?", answer: "Stamford Bridge" },
+  { id: 2, punishment: "3 fingers", category: "Chelsea & Football", type: "open", question: "Which Chelsea goalkeeper won the Golden Glove during their 2020–21 Champions League-winning campaign?", answer: "Édouard Mendy" },
+  { id: 3, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "In what year was Chelsea Football Club founded?", answer: "1905" },
+  { id: 4, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "In which London borough is Stamford Bridge located?", answer: "Hammersmith and Fulham" },
+  { id: 5, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "How long does extra time last in a football match that's level after 90 minutes (two halves)?", answer: "30 minutes (two 15-minute halves)" },
+  { id: 6, punishment: "3 fingers", category: "Chelsea & Football", type: "open", question: "Who is Chelsea's all-time record goalscorer, with 211 goals for the club?", answer: "Frank Lampard" },
+  { id: 7, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which manager led Chelsea to the Premier League title in his very first season in charge, 2004–05?", answer: "José Mourinho" },
+  { id: 8, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "In what year did Chelsea win their first ever UEFA Champions League title?", answer: "2012" },
+  { id: 9, punishment: "3 fingers", category: "Chelsea & Football", type: "multiple-choice", question: "Chelsea beat which German club on penalties to win the 2012 Champions League final?", options: ["Borussia Dortmund", "Bayern Munich", "Bayer Leverkusen", "RB Leipzig"], answer: "Bayern Munich — the final was played at Bayern's own stadium, the Allianz Arena." },
+  { id: 10, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Who scored Chelsea's winning goal in the 2021 Champions League final against Manchester City?", answer: "Kai Havertz" },
+  { id: 11, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which Russian billionaire owned Chelsea from 2003 until being forced to sell the club in 2022?", answer: "Roman Abramovich" },
+  { id: 12, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Who led the American consortium that bought Chelsea FC in 2022?", answer: "Todd Boehly" },
+  { id: 13, punishment: "2 fingers", category: "Chelsea & Football", type: "true-false", question: "True or False: Chelsea's training ground is located in Cobham, Surrey.", answer: "TRUE" },
+  { id: 14, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which Belgian forward was a Chelsea legend from 2012 to 2019 before joining Real Madrid?", answer: "Eden Hazard" },
+  { id: 15, punishment: "3 fingers", category: "Chelsea & Football", type: "open", question: "Which Chelsea player holds the club's all-time appearance record, with 795 games?", answer: "Ron Harris" },
+  { id: 16, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Chelsea beat which club in a replay to win their first ever FA Cup, in 1970?", answer: "Leeds United" },
+  { id: 17, punishment: "3 fingers", category: "Chelsea & Football", type: "open", question: "Who scored Chelsea's crucial headed equaliser in the 2012 Champions League final against Bayern Munich?", answer: "Didier Drogba" },
+  { id: 18, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which French midfielder won the Premier League with both Leicester City (2015–16) and Chelsea (2016–17)?", answer: "N'Golo Kanté" },
+  { id: 19, punishment: "2 fingers", category: "Chelsea & Football", type: "multiple-choice", question: "Which of these London stadiums is Chelsea's home ground?", options: ["Emirates Stadium", "Craven Cottage", "Stamford Bridge", "The Den"], answer: "Stamford Bridge" },
+  { id: 20, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which England midfielder came through Chelsea's academy, won the Champions League in 2021, then joined Manchester United in 2023?", answer: "Mason Mount" },
+  { id: 21, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Cole Palmer, a key Chelsea player since 2023, was signed from which Manchester club?", answer: "Manchester City" },
+  { id: 22, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Who is Chelsea's club captain, having signed a new contract until 2032?", answer: "Reece James" },
+  { id: 23, punishment: "3 fingers", category: "Chelsea & Football", type: "true-false", question: "True or False: Chelsea have been relegated from the English top flight at some point since 1989.", answer: "FALSE — Chelsea have remained in the top flight continuously since promotion in 1989." },
+  { id: 24, punishment: "2 fingers", category: "Chelsea & Football", type: "multiple-choice", question: "How many times have Chelsea won the UEFA Champions League, as of 2026?", options: ["1", "2", "3", "4"], answer: "2 — in 2012 and 2021." },
+  { id: 25, punishment: "3 fingers", category: "Chelsea & Football", type: "open", question: "Which individual award did N'Golo Kanté win in 2016–17, voted by fellow professionals as the league's best player?", answer: "PFA Players' Player of the Year" },
+  { id: 26, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "The 'West London Derby' is traditionally the fixture between Chelsea and which other club?", answer: "Fulham" },
+  { id: 27, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which manager guided Chelsea to their second Champions League title, in 2021?", answer: "Thomas Tuchel" },
+  { id: 28, punishment: "2 fingers", category: "Chelsea & Football", type: "true-false", question: "True or False: Didier Drogba scored the winning penalty in the 2012 Champions League final shootout.", answer: "TRUE" },
+  { id: 29, punishment: "shot", category: "Chelsea & Football", type: "open", question: "Chelsea appointed a new manager in 2026 who had previously led Bayer Leverkusen to their first ever league title. Who is he?", answer: "Xabi Alonso" },
+  { id: 30, punishment: "3 fingers", category: "Chelsea & Football", type: "open", question: "Which Italian coach managed Chelsea from 2024 until being replaced at the start of 2026?", answer: "Enzo Maresca" },
+  { id: 31, punishment: "shot", category: "Chelsea & Football", type: "open", question: "Which head coach had a brief spell at Chelsea in early 2026, arriving after leaving French club RC Strasbourg?", answer: "Liam Rosenior" },
+  { id: 32, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "What is the nickname of the famous stand at Stamford Bridge known for its passionate home fans?", answer: "The Shed End" },
+  { id: 33, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which club has won the most Premier League titles since the competition began in 1992?", answer: "Manchester United (13 titles)" },
+  { id: 34, punishment: "2 fingers", category: "Chelsea & Football", type: "multiple-choice", question: "Arsenal won the 2025–26 Premier League, ending a 22-year wait. How many league titles does that make for the club overall?", options: ["3rd", "4th", "5th", "6th"], answer: "4th" },
+  { id: 35, punishment: "3 fingers", category: "Chelsea & Football", type: "open", question: "Who is the all-time top scorer in Premier League history?", answer: "Alan Shearer (260 goals)" },
+  { id: 36, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which country won the 2022 FIFA World Cup, held in Qatar?", answer: "Argentina" },
+  { id: 37, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "What is the primary domestic cup competition in English football, first played in 1871?", answer: "The FA Cup" },
+  { id: 38, punishment: "2 fingers", category: "Chelsea & Football", type: "true-false", question: "True or False: If a Premier League match is level after 90 minutes, it always goes to extra time.", answer: "FALSE — league matches simply end in a draw; extra time only applies in knockout cup competitions." },
+  { id: 39, punishment: "2 fingers", category: "Chelsea & Football", type: "open", question: "Which stadium is nicknamed 'The Theatre of Dreams'?", answer: "Old Trafford (Manchester United)" },
+  { id: 40, punishment: "3 fingers", category: "Chelsea & Football", type: "open", question: "Which forward won the 2025 Ballon d'Or after an incredible treble-winning season with Paris Saint-Germain?", answer: "Ousmane Dembélé" },
 
-  // ── SPORTING CP (6 cards) ───────────────────────────────────────
-  {
-    id: 9,
-    punishment: "1 finger",
-    category: "Sporting CP",
-    type: "open",
-    question: "What are Sporting CP's traditional team colours?",
-    answer: "Green and white"
-  },
-  {
-    id: 10,
-    punishment: "1 finger",
-    category: "Sporting CP",
-    type: "true-false",
-    question: "True or False: Sporting CP's official nickname is 'Os Leões' — The Lions.",
-    answer: "TRUE"
-  },
-  {
-    id: 11,
-    punishment: "3 fingers",
-    category: "Sporting CP",
-    type: "open",
-    question: "What is the name of Sporting CP's home stadium?",
-    answer: "Estádio José Alvalade (in Lisbon)"
-  },
-  {
-    id: 12,
-    punishment: "shot",
-    category: "Sporting CP",
-    type: "multiple-choice",
-    question: "In what year was Sporting CP founded?",
-    options: ["1898", "1902", "1906", "1910"],
-    answer: "1906 — making them over 115 years old. Shot if you got it wrong!"
-  },
-  {
-    id: 13,
-    punishment: "3 fingers",
-    category: "Sporting CP",
-    type: "open",
-    question: "Which world-famous football manager began his coaching career at Sporting CP in 2000?",
-    answer: "José Mourinho — his first senior managerial role before Porto and the rest is history."
-  },
-  {
-    id: 14,
-    punishment: "2 fingers",
-    category: "Sporting CP",
-    type: "true-false",
-    question: "True or False: Sporting CP have never won the UEFA Champions League.",
-    answer: "TRUE — they've won the UEFA Cup once (1964) but never the Champions League."
-  },
+  // ══════════════ INDIE MUSIC (41–70) ══════════════
+  { id: 41, punishment: "1 finger", category: "Indie Music", type: "open", question: "Arctic Monkeys formed in which English city?", answer: "Sheffield" },
+  { id: 42, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Who is the lead singer of Arctic Monkeys?", answer: "Alex Turner" },
+  { id: 43, punishment: "2 fingers", category: "Indie Music", type: "open", question: "What is the title of Arctic Monkeys' 2006 debut album?", answer: "Whatever People Say I Am, That's What I'm Not" },
+  { id: 44, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Two Door Cinema Club formed in which part of the UK?", answer: "Bangor, Northern Ireland" },
+  { id: 45, punishment: "2 fingers", category: "Indie Music", type: "open", question: "What is the title of Two Door Cinema Club's 2010 debut album?", answer: "Tourist History" },
+  { id: 46, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Arctic Monkeys' 2013 album 'AM' features which hit single asking 'Do I wanna know?'", answer: "\"Do I Wanna Know?\"" },
+  { id: 47, punishment: "2 fingers", category: "Indie Music", type: "true-false", question: "True or False: Arctic Monkeys' debut album became the fastest-selling debut album in UK chart history at the time of its release.", answer: "TRUE" },
+  { id: 48, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Which 2018 Arctic Monkeys album marked a dramatic shift into lounge, sci-fi concept territory?", answer: "Tranquility Base Hotel & Casino" },
+  { id: 49, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Franz Ferdinand, known for 'Take Me Out', formed in which Scottish city?", answer: "Glasgow" },
+  { id: 50, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Which band released the indie anthem 'Mr. Brightside'?", answer: "The Killers" },
+  { id: 51, punishment: "2 fingers", category: "Indie Music", type: "multiple-choice", question: "Which of these bands is NOT from the UK?", options: ["Kasabian", "The Killers", "Bombay Bicycle Club", "Foals"], answer: "The Killers — they're American, formed in Las Vegas." },
+  { id: 52, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Kasabian are from which English city?", answer: "Leicester" },
+  { id: 53, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Which indie rock band's biggest hit is 'Sex on Fire'?", answer: "Kings of Leon" },
+  { id: 54, punishment: "2 fingers", category: "Indie Music", type: "open", question: "The Kooks formed in which English seaside city known for its music college?", answer: "Brighton" },
+  { id: 55, punishment: "3 fingers", category: "Indie Music", type: "open", question: "What is the name of Two Door Cinema Club's breakout 2010 single, featuring the line 'you know you'd love it'?", answer: "\"What You Know\"" },
+  { id: 56, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Which Oxford-formed indie rock band is known for songs 'My Number' and 'Spanish Sahara'?", answer: "Foals" },
+  { id: 57, punishment: "2 fingers", category: "Indie Music", type: "true-false", question: "True or False: The band Interpol are from New York City.", answer: "TRUE" },
+  { id: 58, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Glass Animals, known for 'Heat Waves', formed in which English city?", answer: "Oxford" },
+  { id: 59, punishment: "3 fingers", category: "Indie Music", type: "open", question: "Which Irish post-punk band earned Mercury Prize acclaim with their album 'Dogrel' and the hit 'Boys in the Better Land'?", answer: "Fontaines D.C." },
+  { id: 60, punishment: "3 fingers", category: "Indie Music", type: "open", question: "What is the name of Arctic Monkeys' long-time bassist?", answer: "Nick O'Malley" },
+  { id: 61, punishment: "3 fingers", category: "Indie Music", type: "open", question: "Which Arctic Monkeys drummer has been with the band since the very beginning in Sheffield?", answer: "Matt Helders" },
+  { id: 62, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Vampire Weekend, known for 'A-Punk', formed at which US university?", answer: "Columbia University" },
+  { id: 63, punishment: "3 fingers", category: "Indie Music", type: "open", question: "The Wombats formed in which English city, home to two famous football clubs?", answer: "Liverpool" },
+  { id: 64, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Which band's self-titled 2004 debut album won the Mercury Prize?", answer: "Franz Ferdinand" },
+  { id: 65, punishment: "3 fingers", category: "Indie Music", type: "open", question: "Tame Impala is largely the solo studio project of which Australian musician?", answer: "Kevin Parker" },
+  { id: 66, punishment: "shot", category: "Indie Music", type: "open", question: "In January 2026, Arctic Monkeys released a comeback single called 'Opening Night' in aid of which charity's compilation album?", answer: "War Child (the album was HELP(2))" },
+  { id: 67, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Bombay Bicycle Club formed in which part of North London?", answer: "Crouch End" },
+  { id: 68, punishment: "2 fingers", category: "Indie Music", type: "open", question: "Frontman Matty Healy fronts which popular indie/pop band?", answer: "The 1975" },
+  { id: 69, punishment: "3 fingers", category: "Indie Music", type: "open", question: "What is the title of Two Door Cinema Club's most recent studio album, released in 2022?", answer: "Keep On Smiling" },
+  { id: 70, punishment: "down your drink", category: "Indie Music", type: "open", question: "Name the town in Northern Ireland where Two Door Cinema Club originally formed.", answer: "Bangor, County Down. DOWN YOUR DRINK for that one! 🍺" },
 
-  // ── PORTUGAL GENERAL (6 cards) ─────────────────────────────────
-  {
-    id: 15,
-    punishment: "1 finger",
-    category: "Portugal",
-    type: "open",
-    question: "What is the capital city of Portugal?",
-    answer: "Lisbon (Lisboa)"
-  },
-  {
-    id: 16,
-    punishment: "1 finger",
-    category: "Portugal",
-    type: "open",
-    question: "What is the name of Portugal's famous traditional genre of melancholic folk music?",
-    answer: "Fado"
-  },
-  {
-    id: 17,
-    punishment: "2 fingers",
-    category: "Portugal",
-    type: "multiple-choice",
-    question: "Which Portuguese explorer was the first European to reach India by sea, in 1498?",
-    options: ["Bartolomeu Dias", "Ferdinand Magellan", "Vasco da Gama", "Pedro Álvares Cabral"],
-    answer: "Vasco da Gama — he sailed around Africa and reached Calicut, India, in 1498."
-  },
-  {
-    id: 18,
-    punishment: "2 fingers",
-    category: "Portugal",
-    type: "multiple-choice",
-    question: "In what year did Portugal join the European Union (then the EEC)?",
-    options: ["1980", "1983", "1986", "1992"],
-    answer: "1986 — joining alongside Spain."
-  },
-  {
-    id: 19,
-    punishment: "3 fingers",
-    category: "Portugal",
-    type: "open",
-    question: "What is Portugal's most iconic national dish, made from dried and salted cod?",
-    answer: "Bacalhau — there are said to be over 365 ways to cook it, one for every day of the year!"
-  },
-  {
-    id: 20,
-    punishment: "shot",
-    category: "Portugal",
-    type: "true-false",
-    question: "True or False: Portugal is the westernmost country in mainland Europe.",
-    answer: "TRUE — its western and southern coasts face the Atlantic Ocean."
-  },
+  // ══════════════ UK HISTORY (71–95) ══════════════
+  { id: 71, punishment: "1 finger", category: "UK History", type: "open", question: "In what year did World War II end?", answer: "1945" },
+  { id: 72, punishment: "2 fingers", category: "UK History", type: "open", question: "Clement Attlee's Labour government, elected in 1945, is credited with founding which flagship UK institution in 1948?", answer: "The NHS (National Health Service)" },
+  { id: 73, punishment: "1 finger", category: "UK History", type: "open", question: "In what year did the Battle of Hastings take place?", answer: "1066" },
+  { id: 74, punishment: "2 fingers", category: "UK History", type: "open", question: "Which English king was killed at the Battle of Hastings?", answer: "King Harold II (Harold Godwinson)" },
+  { id: 75, punishment: "2 fingers", category: "UK History", type: "open", question: "Which English king famously had six wives?", answer: "Henry VIII" },
+  { id: 76, punishment: "2 fingers", category: "UK History", type: "open", question: "In what year did the Great Fire of London occur?", answer: "1666" },
+  { id: 77, punishment: "2 fingers", category: "UK History", type: "true-false", question: "True or False: The Great Plague of London occurred the year before the Great Fire of London.", answer: "TRUE — the Plague struck in 1665, the Fire in 1666." },
+  { id: 78, punishment: "2 fingers", category: "UK History", type: "open", question: "Who was the UK's first female Prime Minister?", answer: "Margaret Thatcher" },
+  { id: 79, punishment: "2 fingers", category: "UK History", type: "open", question: "In what year did the Berlin Wall fall?", answer: "1989" },
+  { id: 80, punishment: "2 fingers", category: "UK History", type: "multiple-choice", question: "Which English king signed the Magna Carta in 1215?", options: ["Richard I", "King John", "Henry III", "Edward I"], answer: "King John" },
+  { id: 81, punishment: "2 fingers", category: "UK History", type: "open", question: "Which British monarch had the longest reign in history, until her death in 2022?", answer: "Queen Elizabeth II" },
+  { id: 82, punishment: "2 fingers", category: "UK History", type: "open", question: "In what year did the UK officially leave the European Union?", answer: "2020 (31 January 2020)" },
+  { id: 83, punishment: "3 fingers", category: "UK History", type: "open", question: "Which British passenger liner sank on its maiden voyage in April 1912?", answer: "RMS Titanic" },
+  { id: 84, punishment: "3 fingers", category: "UK History", type: "open", question: "The Industrial Revolution is generally considered to have begun in which country?", answer: "Great Britain (England)" },
+  { id: 85, punishment: "2 fingers", category: "UK History", type: "open", question: "Who was the British monarch during the American Revolution, often blamed for 'losing the colonies'?", answer: "King George III" },
+  { id: 86, punishment: "3 fingers", category: "UK History", type: "open", question: "In what year did women over 30 first gain the right to vote in the UK?", answer: "1918" },
+  { id: 87, punishment: "3 fingers", category: "UK History", type: "open", question: "Which British explorer led the doomed Terra Nova Expedition to the South Pole in 1912?", answer: "Robert Falcon Scott" },
+  { id: 88, punishment: "2 fingers", category: "UK History", type: "true-false", question: "True or False: The United Kingdom was formed by the merger of the Kingdoms of England and Scotland in 1707.", answer: "TRUE — the Acts of Union 1707." },
+  { id: 89, punishment: "3 fingers", category: "UK History", type: "open", question: "Who was the British Prime Minister at the outbreak of World War I in 1914?", answer: "H. H. Asquith" },
+  { id: 90, punishment: "shot", category: "UK History", type: "open", question: "Which English king was executed by beheading in 1649, following the English Civil War?", answer: "Charles I" },
+  { id: 91, punishment: "2 fingers", category: "UK History", type: "open", question: "What nickname was given to members of the Women's Social and Political Union, who campaigned for votes for women in the early 20th century?", answer: "Suffragettes" },
+  { id: 92, punishment: "2 fingers", category: "UK History", type: "open", question: "In what year did the National Health Service (NHS) launch in the UK?", answer: "1948" },
+  { id: 93, punishment: "2 fingers", category: "UK History", type: "open", question: "Which 1815 battle marked the final defeat of Napoleon Bonaparte, fought in modern-day Belgium and won by the Duke of Wellington?", answer: "The Battle of Waterloo" },
+  { id: 94, punishment: "down your drink", category: "UK History", type: "open", question: "Who was the last monarch of the House of Stuart before the House of Hanover took the throne in 1714?", answer: "Queen Anne. DOWN YOUR DRINK! 👑" },
+  { id: 95, punishment: "3 fingers", category: "UK History", type: "open", question: "In what year did the UK hold the Brexit referendum, in which the public voted to leave the EU?", answer: "2016" },
 
-  // ── ROCK MUSIC (8 cards) ────────────────────────────────────────
-  {
-    id: 21,
-    punishment: "1 finger",
-    category: "Rock Music",
-    type: "open",
-    question: "Which legendary rock band recorded 'Bohemian Rhapsody'?",
-    answer: "Queen"
-  },
-  {
-    id: 22,
-    punishment: "1 finger",
-    category: "Rock Music",
-    type: "open",
-    question: "What was the name of Nirvana's lead singer, who died in April 1994?",
-    answer: "Kurt Cobain"
-  },
-  {
-    id: 23,
-    punishment: "1 finger",
-    category: "Rock Music",
-    type: "multiple-choice",
-    question: "Which band sang 'Welcome to the Jungle' and 'Paradise City'?",
-    options: ["Aerosmith", "Guns N' Roses", "Bon Jovi", "Mötley Crüe"],
-    answer: "Guns N' Roses — from their 1987 debut album Appetite for Destruction."
-  },
-  {
-    id: 24,
-    punishment: "2 fingers",
-    category: "Rock Music",
-    type: "true-false",
-    question: "True or False: The Foo Fighters were founded by Nirvana's drummer, Dave Grohl.",
-    answer: "TRUE — Grohl started the Foo Fighters himself in 1994, playing all instruments on the debut album."
-  },
-  {
-    id: 25,
-    punishment: "2 fingers",
-    category: "Rock Music",
-    type: "open",
-    question: "Name the iconic lead guitarist of Queen, famous for playing a hand-built guitar.",
-    answer: "Brian May — he built his Red Special guitar with his father and used it his entire career."
-  },
-  {
-    id: 26,
-    punishment: "shot",
-    category: "Rock Music",
-    type: "true-false",
-    question: "True or False: Freddie Mercury was born in the United Kingdom.",
-    answer: "FALSE — Freddie Mercury (Farrokh Bulsara) was born in Zanzibar, Tanzania, in 1946. Shot!"
-  },
-  {
-    id: 27,
-    punishment: "3 fingers",
-    category: "Rock Music",
-    type: "multiple-choice",
-    question: "What was Led Zeppelin's debut album called?",
-    options: ["Led Zeppelin I", "Houses of the Holy", "Physical Graffiti", "Presence"],
-    answer: "Led Zeppelin I — released in 1969, it featured 'Good Times Bad Times' and 'Babe I'm Gonna Leave You'."
-  },
-  {
-    id: 28,
-    punishment: "shot",
-    category: "Rock Music",
-    type: "open",
-    question: "Which Linkin Park album features the songs 'In the End' and 'Crawling'?",
-    answer: "Hybrid Theory — released in 2000, it became one of the best-selling albums of the 2000s."
-  },
+  // ══════════════ SCIENCE (96–115) ══════════════
+  { id: 96, punishment: "2 fingers", category: "Science", type: "open", question: "What is the chemical symbol for oxygen?", answer: "O" },
+  { id: 97, punishment: "1 finger", category: "Science", type: "open", question: "How many planets are in our solar system?", answer: "8" },
+  { id: 98, punishment: "2 fingers", category: "Science", type: "open", question: "What is the cell organelle nicknamed 'the powerhouse of the cell'?", answer: "The mitochondria" },
+  { id: 99, punishment: "2 fingers", category: "Science", type: "open", question: "What is the boiling point of water in Celsius, at sea level?", answer: "100°C" },
+  { id: 100, punishment: "2 fingers", category: "Science", type: "open", question: "Which gas do plants absorb from the atmosphere for photosynthesis?", answer: "Carbon dioxide" },
+  { id: 101, punishment: "2 fingers", category: "Science", type: "true-false", question: "True or False: Sound travels faster than light.", answer: "FALSE — light travels at ~300,000 km/s; sound travels at ~343 m/s in air." },
+  { id: 102, punishment: "2 fingers", category: "Science", type: "open", question: "What is the chemical formula for ordinary table salt?", answer: "NaCl" },
+  { id: 103, punishment: "2 fingers", category: "Science", type: "open", question: "Which planet in our solar system has the most extensive and visible ring system?", answer: "Saturn" },
+  { id: 104, punishment: "3 fingers", category: "Science", type: "open", question: "What is the name of the force that keeps planets in orbit around the sun?", answer: "Gravity" },
+  { id: 105, punishment: "2 fingers", category: "Science", type: "open", question: "What is the most abundant gas in Earth's atmosphere?", answer: "Nitrogen (about 78%)" },
+  { id: 106, punishment: "3 fingers", category: "Science", type: "open", question: "Which British naturalist developed the theory of evolution by natural selection, published in 'On the Origin of Species' (1859)?", answer: "Charles Darwin" },
+  { id: 107, punishment: "2 fingers", category: "Science", type: "open", question: "What does the abbreviation 'DNA' stand for?", answer: "Deoxyribonucleic acid" },
+  { id: 108, punishment: "3 fingers", category: "Science", type: "open", question: "In early 2026, UK scientists announced trials of a landmark blood test capable of detecting roughly how many types of cancer before symptoms appear?", answer: "Around 50 types" },
+  { id: 109, punishment: "2 fingers", category: "Science", type: "true-false", question: "True or False: Humans share more than 95% of their DNA with chimpanzees.", answer: "TRUE" },
+  { id: 110, punishment: "3 fingers", category: "Science", type: "open", question: "Which English physicist formulated the laws of motion and universal gravitation in the 17th century?", answer: "Isaac Newton" },
+  { id: 111, punishment: "3 fingers", category: "Science", type: "open", question: "What is the name of the particle discovered at CERN in 2012, sometimes called the 'God particle'?", answer: "The Higgs boson" },
+  { id: 112, punishment: "2 fingers", category: "Science", type: "open", question: "What is the largest organ in the human body?", answer: "The skin" },
+  { id: 113, punishment: "3 fingers", category: "Science", type: "open", question: "The rapid global growth of which energy source was named Science News' 'Breakthrough of the Year' for 2025?", answer: "Renewable energy" },
+  { id: 114, punishment: "shot", category: "Science", type: "open", question: "What is the name of the process by which stars produce energy, fusing hydrogen into helium?", answer: "Nuclear fusion" },
+  { id: 115, punishment: "down your drink", category: "Science", type: "open", question: "What is the SI (metric) unit of electrical resistance?", answer: "The Ohm. DOWN YOUR DRINK! ⚡" },
 
-  // ── METAL MUSIC (6 cards) ───────────────────────────────────────
-  {
-    id: 29,
-    punishment: "1 finger",
-    category: "Metal Music",
-    type: "open",
-    question: "Which heavy metal band released the iconic album 'Master of Puppets' in 1986?",
-    answer: "Metallica"
-  },
-  {
-    id: 30,
-    punishment: "2 fingers",
-    category: "Metal Music",
-    type: "open",
-    question: "What is the name of Iron Maiden's famous zombie/undead mascot, who appears on all their album artwork?",
-    answer: "Eddie"
-  },
-  {
-    id: 31,
-    punishment: "2 fingers",
-    category: "Metal Music",
-    type: "multiple-choice",
-    question: "Black Sabbath — widely considered the originators of heavy metal — are from which UK city?",
-    options: ["London", "Manchester", "Birmingham", "Liverpool"],
-    answer: "Birmingham — all four original members grew up in the Aston area of Birmingham."
-  },
-  {
-    id: 32,
-    punishment: "2 fingers",
-    category: "Metal Music",
-    type: "true-false",
-    question: "True or False: Ozzy Osbourne was the original lead vocalist of Black Sabbath.",
-    answer: "TRUE — Ozzy was with them from the beginning in 1968 until he was fired in 1979."
-  },
-  {
-    id: 33,
-    punishment: "shot",
-    category: "Metal Music",
-    type: "open",
-    question: "Which band released the 2001 album 'Toxicity', featuring the songs 'Chop Suey!' and 'Aerials'?",
-    answer: "System of a Down"
-  },
-  {
-    id: 34,
-    punishment: "down your drink",
-    category: "Metal Music",
-    type: "multiple-choice",
-    question: "Slipknot members each have a number on their jumpsuits. What number does vocalist Corey Taylor wear?",
-    options: ["0", "1", "7", "8"],
-    answer: "8 — Corey Taylor is #8. If you knew that, DOWN YOUR DRINK because you're a certified freak."
-  },
+  // ══════════════ IN THE NEWS (116–135) ══════════════
+  { id: 116, punishment: "1 finger", category: "In The News", type: "open", question: "Which club won the Premier League title for the 2025–26 season?", answer: "Arsenal" },
+  { id: 117, punishment: "2 fingers", category: "In The News", type: "open", question: "Arsenal's 2025–26 Premier League title was their first in how many years?", answer: "22 years" },
+  { id: 118, punishment: "2 fingers", category: "In The News", type: "open", question: "Who became UK Prime Minister in July 2026, succeeding Keir Starmer?", answer: "Andy Burnham" },
+  { id: 119, punishment: "2 fingers", category: "In The News", type: "open", question: "Before becoming Prime Minister, Andy Burnham was mayor of which English city region?", answer: "Greater Manchester" },
+  { id: 120, punishment: "2 fingers", category: "In The News", type: "true-false", question: "True or False: Andy Burnham is the UK's seventh Prime Minister in a decade.", answer: "TRUE" },
+  { id: 121, punishment: "2 fingers", category: "In The News", type: "open", question: "Arsenal won the 2025–26 Premier League by 7 points, finishing ahead of which club in second place?", answer: "Manchester City" },
+  { id: 122, punishment: "shot", category: "In The News", type: "open", question: "Chelsea appointed which new manager in 2026, previously famed for winning Bayer Leverkusen their first ever league title?", answer: "Xabi Alonso" },
+  { id: 123, punishment: "3 fingers", category: "In The News", type: "open", question: "Ousmane Dembélé won the 2025 Ballon d'Or after a treble-winning season with which club?", answer: "Paris Saint-Germain (PSG)" },
+  { id: 124, punishment: "2 fingers", category: "In The News", type: "open", question: "What nationality is Xabi Alonso, Chelsea's 2026-appointed manager?", answer: "Spanish" },
+  { id: 125, punishment: "3 fingers", category: "In The News", type: "open", question: "Arctic Monkeys' January 2026 comeback single 'Opening Night' was released in aid of which charity?", answer: "War Child" },
+  { id: 126, punishment: "2 fingers", category: "In The News", type: "true-false", question: "True or False: The 2026–27 Premier League season kicked off before the end of August 2026.", answer: "TRUE — it started on 22 August 2026." },
+  { id: 127, punishment: "3 fingers", category: "In The News", type: "open", question: "Which UK newspaper's takeover saga saw Axel Springer's £575m bid accepted in early 2026?", answer: "The Daily Telegraph" },
+  { id: 128, punishment: "2 fingers", category: "In The News", type: "open", question: "Which political party did Andy Burnham lead into the Prime Minister's office in 2026?", answer: "The Labour Party" },
+  { id: 129, punishment: "shot", category: "In The News", type: "open", question: "The UK's new early-detection blood test trialled in 2026 can screen for roughly how many types of cancer?", answer: "Around 50" },
+  { id: 130, punishment: "2 fingers", category: "In The News", type: "open", question: "Which major UK broadcaster was reportedly in merger talks with ITV's broadcast interests during the 2025–26 media shake-up?", answer: "Sky (Comcast-owned)" },
+  { id: 131, punishment: "2 fingers", category: "In The News", type: "open", question: "Enzo Maresca left his role as Chelsea head coach at the start of which year?", answer: "2026 (January 2026)" },
+  { id: 132, punishment: "3 fingers", category: "In The News", type: "open", question: "Which interim coach briefly took charge of Chelsea in spring 2026, between Liam Rosenior's exit and Xabi Alonso's arrival?", answer: "Calum McFarlane" },
+  { id: 133, punishment: "2 fingers", category: "In The News", type: "open", question: "Liam Rosenior, Chelsea's brief 2026 head coach, joined Chelsea after leaving which French club?", answer: "RC Strasbourg" },
+  { id: 134, punishment: "down your drink", category: "In The News", type: "open", question: "Keir Starmer, UK Prime Minister until July 2026, led which political party?", answer: "The Labour Party. DOWN YOUR DRINK! 🇬🇧" },
+  { id: 135, punishment: "2 fingers", category: "In The News", type: "open", question: "Renewable energy's continued global rise was named which publication's 'Breakthrough of the Year' for 2025?", answer: "Science News" },
 
-  // ── SCIENCE (6 cards) ───────────────────────────────────────────
-  {
-    id: 35,
-    punishment: "1 finger",
-    category: "Science",
-    type: "open",
-    question: "What is the chemical symbol for gold on the periodic table?",
-    answer: "Au — from the Latin word 'aurum'."
-  },
-  {
-    id: 36,
-    punishment: "1 finger",
-    category: "Science",
-    type: "multiple-choice",
-    question: "How many bones does the adult human body have?",
-    options: ["106", "206", "306", "406"],
-    answer: "206 — babies are born with around 270–300 bones, which fuse as they grow."
-  },
-  {
-    id: 37,
-    punishment: "1 finger",
-    category: "Science",
-    type: "true-false",
-    question: "True or False: Sound travels faster than light.",
-    answer: "FALSE — light travels at ~300 million m/s; sound travels at ~343 m/s in air. Not even close."
-  },
-  {
-    id: 38,
-    punishment: "1 finger",
-    category: "Science",
-    type: "open",
-    question: "What cell organelle is famously nicknamed 'the powerhouse of the cell'?",
-    answer: "The mitochondria"
-  },
-  {
-    id: 39,
-    punishment: "3 fingers",
-    category: "Science",
-    type: "multiple-choice",
-    question: "As of 2023, which planet in our solar system has the most confirmed moons?",
-    options: ["Jupiter", "Saturn", "Uranus", "Neptune"],
-    answer: "Saturn — with 146 confirmed moons, overtaking Jupiter's 95. Titan is the most famous."
-  },
-  {
-    id: 40,
-    punishment: "shot",
-    category: "Science",
-    type: "open",
-    question: "What is the atomic number of carbon? (Hint: it's the basis of all life on Earth.)",
-    answer: "6 — carbon has 6 protons in its nucleus. Shot if you got it wrong!"
-  },
+  // ══════════════ LONDON & BROMLEY (136–150) ══════════════
+  { id: 136, punishment: "1 finger", category: "London & Bromley", type: "open", question: "What is the name of London's famous clock tower — technically the name of its bell?", answer: "Big Ben" },
+  { id: 137, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "Which London Underground line is coloured red on the Tube map?", answer: "The Central line" },
+  { id: 138, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "Bromley is a London borough located in which compass direction from Central London?", answer: "South-East" },
+  { id: 139, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "Which music legend, born David Robert Jones, grew up and went to school in Bromley?", answer: "David Bowie" },
+  { id: 140, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "Which famous cricket ground, home of the sport's governing body, is located in St John's Wood, London?", answer: "Lord's Cricket Ground" },
+  { id: 141, punishment: "2 fingers", category: "London & Bromley", type: "true-false", question: "True or False: Bromley was officially part of the county of Kent before becoming a London borough in 1965.", answer: "TRUE" },
+  { id: 142, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "What is the name of the large park in Bromley borough, famous for its Victorian dinosaur sculptures?", answer: "Crystal Palace Park" },
+  { id: 143, punishment: "3 fingers", category: "London & Bromley", type: "open", question: "Which rock musician, famous for the 1976 live album 'Frampton Comes Alive!', was born in the Bromley area?", answer: "Peter Frampton" },
+  { id: 144, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "The River Thames flows through London and out into which sea?", answer: "The North Sea (via the Thames Estuary)" },
+  { id: 145, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "Which famous London market, known for antiques and fashion, is held on a road in Notting Hill?", answer: "Portobello Road Market" },
+  { id: 146, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "What is the name of London's principal airport, the busiest in the UK?", answer: "Heathrow Airport" },
+  { id: 147, punishment: "2 fingers", category: "London & Bromley", type: "multiple-choice", question: "Which of these is NOT a London Underground line?", options: ["Central", "Circle", "Bakerloo", "Highland"], answer: "Highland" },
+  { id: 148, punishment: "2 fingers", category: "London & Bromley", type: "open", question: "What is the name of Bromley town centre's main shopping centre?", answer: "The Glades" },
+  { id: 149, punishment: "3 fingers", category: "London & Bromley", type: "open", question: "Which punk and post-punk icon, frontwoman of Siouxsie and the Banshees, was born in Bromley in 1957?", answer: "Siouxsie Sioux" },
+  { id: 150, punishment: "down your drink", category: "London & Bromley", type: "open", question: "The 'Bromley Contingent' was the nickname for a group of early followers of which iconic punk band, several of whom were from Bromley?", answer: "The Sex Pistols. DOWN YOUR DRINK! 🎸" },
 
-  // ── HISTORY (6 cards) ───────────────────────────────────────────
-  {
-    id: 41,
-    punishment: "1 finger",
-    category: "History",
-    type: "open",
-    question: "In what year did World War II end?",
-    answer: "1945 — VE Day (Victory in Europe) was 8 May 1945; VJ Day (Victory over Japan) was 15 August 1945."
-  },
-  {
-    id: 42,
-    punishment: "1 finger",
-    category: "History",
-    type: "open",
-    question: "Who was the first human being to walk on the Moon?",
-    answer: "Neil Armstrong — on 20 July 1969, during the Apollo 11 mission."
-  },
-  {
-    id: 43,
-    punishment: "down your drink",
-    category: "History",
-    type: "multiple-choice",
-    question: "The conflict between England and France known as 'The Hundred Years' War' — how long did it actually last?",
-    options: ["100 years", "87 years", "116 years", "142 years"],
-    answer: "116 years (1337–1453) — it was NOT 100 years. Classic. DOWN YOUR DRINK!"
-  },
-  {
-    id: 44,
-    punishment: "3 fingers",
-    category: "History",
-    type: "multiple-choice",
-    question: "Which empire is generally considered the largest in history by total territory at its peak?",
-    options: ["Roman Empire", "Mongol Empire", "British Empire", "Ottoman Empire"],
-    answer: "British Empire — at its peak (~1920) it covered ~24% of Earth's land. The Mongol Empire was the largest contiguous land empire."
-  },
-  {
-    id: 45,
-    punishment: "2 fingers",
-    category: "History",
-    type: "open",
-    question: "In what year did the Berlin Wall fall, marking the beginning of the end of the Cold War?",
-    answer: "1989 — the night of 9 November 1989."
-  },
-  {
-    id: 46,
-    punishment: "shot",
-    category: "History",
-    type: "true-false",
-    question: "True or False: Julius Caesar was an Emperor of Rome.",
-    answer: "FALSE — Caesar was Dictator of Rome, not Emperor. Augustus (Octavian) became Rome's first Emperor in 27 BC. Shot!"
-  },
+  // ══════════════ INSURANCE (151–165) ══════════════
+  { id: 151, punishment: "1 finger", category: "Insurance", type: "open", question: "What is the term for the regular payment made to keep an insurance policy active?", answer: "Premium" },
+  { id: 152, punishment: "2 fingers", category: "Insurance", type: "open", question: "What is the term for the amount a policyholder must pay out of pocket before insurance coverage kicks in?", answer: "Excess (or 'deductible')" },
+  { id: 153, punishment: "2 fingers", category: "Insurance", type: "open", question: "What three-letter abbreviation refers to the body that regulates financial services, including insurance, in the UK?", answer: "FCA (Financial Conduct Authority)" },
+  { id: 154, punishment: "2 fingers", category: "Insurance", type: "open", question: "What does 'TPFT' typically stand for in UK motor insurance policy types?", answer: "Third Party, Fire and Theft" },
+  { id: 155, punishment: "2 fingers", category: "Insurance", type: "true-false", question: "True or False: 'Comprehensive' car insurance is generally the highest level of cover available.", answer: "TRUE" },
+  { id: 156, punishment: "2 fingers", category: "Insurance", type: "open", question: "What term describes the practice of insurers spreading risk among each other to reduce exposure to large losses?", answer: "Reinsurance" },
+  { id: 157, punishment: "2 fingers", category: "Insurance", type: "open", question: "What is the standard term for a person who receives the payout from a life insurance policy?", answer: "Beneficiary" },
+  { id: 158, punishment: "3 fingers", category: "Insurance", type: "open", question: "What does the abbreviation 'GWP' stand for in the insurance industry?", answer: "Gross Written Premium" },
+  { id: 159, punishment: "2 fingers", category: "Insurance", type: "open", question: "Which historic London insurance market, based on Lime Street, has been operating since the 17th century?", answer: "Lloyd's of London" },
+  { id: 160, punishment: "2 fingers", category: "Insurance", type: "open", question: "What is the industry term for a professional who assesses insurance claims, often visiting the scene of damage?", answer: "Loss adjuster" },
+  { id: 161, punishment: "3 fingers", category: "Insurance", type: "open", question: "What is the job title for a professional who uses statistics and maths to assess and price financial risk for insurers?", answer: "Actuary" },
+  { id: 162, punishment: "2 fingers", category: "Insurance", type: "true-false", question: "True or False: Insurance underwriters are the people who decide whether to accept a risk, and at what price.", answer: "TRUE" },
+  { id: 163, punishment: "3 fingers", category: "Insurance", type: "open", question: "What is the general term for insurance claims that are deliberately falsified or exaggerated?", answer: "Insurance fraud" },
+  { id: 164, punishment: "shot", category: "Insurance", type: "open", question: "What does the acronym 'IPT' stand for — a tax added to most UK insurance premiums?", answer: "Insurance Premium Tax" },
+  { id: 165, punishment: "down your drink", category: "Insurance", type: "open", question: "In what year was Lloyd's of London, the famous insurance market, founded as a coffee house?", answer: "1688. DOWN YOUR DRINK for your day job! 📋" },
 
-  // ── GENERAL KNOWLEDGE (4 cards) ────────────────────────────────
-  {
-    id: 47,
-    punishment: "1 finger",
-    category: "General Knowledge",
-    type: "open",
-    question: "How many players are on the pitch per side in a standard football match?",
-    answer: "11"
-  },
-  {
-    id: 48,
-    punishment: "2 fingers",
-    category: "General Knowledge",
-    type: "true-false",
-    question: "True or False: The collective noun for a group of flamingos is a 'flamboyance'.",
-    answer: "TRUE — a flamboyance of flamingos. Absolutely iconic naming."
-  },
-  {
-    id: 49,
-    punishment: "shot",
-    category: "General Knowledge",
-    type: "multiple-choice",
-    question: "What is the most spoken language in the world by number of native speakers?",
-    options: ["English", "Spanish", "Mandarin Chinese", "Hindi"],
-    answer: "Mandarin Chinese — with roughly 920 million native speakers. English is actually 3rd. Shot!"
-  },
-  {
-    id: 50,
-    punishment: "down your drink",
-    category: "General Knowledge",
-    type: "open",
-    question: "According to most surveys, what is the most common phobia in the world?",
-    answer: "Arachnophobia — the fear of spiders. Now DOWN YOUR DRINK, you magnificent cowards. 🕷️"
-  },
-
-  // ── PORTUGUESE FOOTBALL — ROUND 2 (8 cards) ────────────────────
-  {
-    id: 51,
-    punishment: "1 finger",
-    category: "Portuguese Football",
-    type: "open",
-    question: "Which Portuguese club is nicknamed 'O Dragão' (The Dragon) and plays at the Estádio do Dragão?",
-    answer: "FC Porto"
-  },
-  {
-    id: 52,
-    punishment: "1 finger",
-    category: "Portuguese Football",
-    type: "true-false",
-    question: "True or False: Benfica's home stadium is officially called the Estádio da Luz — the Stadium of Light.",
-    answer: "TRUE — officially the Estádio do Sport Lisboa e Benfica, but universally known as the Estádio da Luz."
-  },
-  {
-    id: 53,
-    punishment: "2 fingers",
-    category: "Portuguese Football",
-    type: "open",
-    question: "Portugal hosted the UEFA European Championship in which year — and who won it on Portuguese soil?",
-    answer: "2004 — Greece famously beat Portugal 1–0 in the final in Lisbon, in one of football's biggest ever upsets."
-  },
-  {
-    id: 54,
-    punishment: "shot",
-    category: "Portuguese Football",
-    type: "open",
-    question: "Which player scored Portugal's winning goal in extra time in the Euro 2016 final against France?",
-    answer: "Eder — with a stunning long-range strike in the 109th minute. Shot if you didn't know! 🥃"
-  },
-  {
-    id: 55,
-    punishment: "2 fingers",
-    category: "Portuguese Football",
-    type: "multiple-choice",
-    question: "Luís Figo caused one of football's greatest controversies by moving between fierce rivals in 2000. Which transfer was it?",
-    options: ["Sporting CP to Benfica", "Barcelona to Real Madrid", "Porto to Benfica", "Man Utd to Man City"],
-    answer: "Barcelona to Real Madrid — Barça fans famously threw a pig's head at him when he returned to Camp Nou."
-  },
-  {
-    id: 56,
-    punishment: "down your drink",
-    category: "Portuguese Football",
-    type: "true-false",
-    question: "True or False: Cristiano Ronaldo has scored more international goals than any other player in the history of international football.",
-    answer: "TRUE — with 130+ international goals for Portugal. DOWN YOUR DRINK for the GOAT! 🐐"
-  },
-  {
-    id: 57,
-    punishment: "2 fingers",
-    category: "Portuguese Football",
-    type: "multiple-choice",
-    question: "What was Portugal's best-ever FIFA World Cup finishing position?",
-    options: ["Winners", "Runners-up", "Third place", "Fourth place"],
-    answer: "Third place — at the 1966 World Cup in England, led by Eusébio and his 9 golden goals."
-  },
-  {
-    id: 58,
-    punishment: "2 fingers",
-    category: "Portuguese Football",
-    type: "true-false",
-    question: "True or False: José Mourinho has managed Benfica at some point during his career.",
-    answer: "FALSE — he has managed Sporting CP, Porto, Chelsea, Inter Milan, Real Madrid, Man Utd, Tottenham, and Roma — but never Benfica."
-  },
-
-  // ── SPORTING CP — ROUND 2 (5 cards) ───────────────────────────
-  {
-    id: 59,
-    punishment: "shot",
-    category: "Sporting CP",
-    type: "open",
-    question: "Which Sporting CP legend is the all-time top scorer in Portuguese league history, netting 331 goals between 1937 and 1949?",
-    answer: "Fernando Peyroteo — a record unlikely to ever be broken. Shot for not knowing your Sporting history! 🥃"
-  },
-  {
-    id: 60,
-    punishment: "2 fingers",
-    category: "Sporting CP",
-    type: "true-false",
-    question: "True or False: Sporting CP won the Portuguese Primeira Liga in 2020–21, ending a 19-year wait for the title.",
-    answer: "TRUE — their first league title since 2001–02. A very long drought."
-  },
-  {
-    id: 61,
-    punishment: "3 fingers",
-    category: "Sporting CP",
-    type: "multiple-choice",
-    question: "What does the 'CP' stand for in the club's full name 'Sporting CP'?",
-    options: ["Clube Português", "Clube de Portugal", "Clube Principal", "Clube de Porto"],
-    answer: "Clube de Portugal — the full name is Sporting Clube de Portugal."
-  },
-  {
-    id: 62,
-    punishment: "2 fingers",
-    category: "Sporting CP",
-    type: "true-false",
-    question: "True or False: Sporting CP have won more Portuguese league titles than Benfica.",
-    answer: "FALSE — Benfica hold the record with 38+ titles; Sporting have won around 20."
-  },
-  {
-    id: 63,
-    punishment: "3 fingers",
-    category: "Sporting CP",
-    type: "open",
-    question: "Which goalkeeper spent over a decade at Sporting CP before joining Wolverhampton Wanderers in 2018?",
-    answer: "Rui Patrício — he later went on to play for Roma and AS Monaco."
-  },
-
-  // ── PORTUGAL — ROUND 2 (5 cards) ──────────────────────────────
-  {
-    id: 64,
-    punishment: "1 finger",
-    category: "Portugal",
-    type: "multiple-choice",
-    question: "What currency does Portugal use?",
-    options: ["Escudo", "Euro", "Peseta", "Real"],
-    answer: "Euro — Portugal adopted the Euro in 2002, replacing the old Escudo."
-  },
-  {
-    id: 65,
-    punishment: "2 fingers",
-    category: "Portugal",
-    type: "open",
-    question: "Portugal is famous for a flaky pastry tart with a creamy egg custard filling. What is it called?",
-    answer: "Pastel de nata (plural: pastéis de nata) — originating from the Jerónimos Monastery in Belém, Lisbon."
-  },
-  {
-    id: 66,
-    punishment: "1 finger",
-    category: "Portugal",
-    type: "true-false",
-    question: "True or False: Brazil was colonised by Portugal, which is why Brazilians speak Portuguese today.",
-    answer: "TRUE — Pedro Álvares Cabral claimed Brazil for Portugal in 1500."
-  },
-  {
-    id: 67,
-    punishment: "shot",
-    category: "Portugal",
-    type: "multiple-choice",
-    question: "What is the approximate land area of Portugal in square kilometres?",
-    options: ["32,000 km²", "52,000 km²", "92,000 km²", "152,000 km²"],
-    answer: "92,000 km² — making it one of Western Europe's smaller nations."
-  },
-  {
-    id: 68,
-    punishment: "shot",
-    category: "Portugal",
-    type: "open",
-    question: "Which Portuguese explorer led the first expedition to circumnavigate the globe — though he was killed in the Philippines before completing it?",
-    answer: "Ferdinand Magellan (Fernão de Magalhães) — Juan Sebastián Elcano completed the voyage in 1522."
-  },
-
-  // ── ROCK MUSIC — ROUND 2 (8 cards) ────────────────────────────
-  {
-    id: 69,
-    punishment: "1 finger",
-    category: "Rock Music",
-    type: "open",
-    question: "Which band released the legendary album 'Back in Black' in 1980?",
-    answer: "AC/DC — one of the best-selling albums of all time with over 50 million copies sold."
-  },
-  {
-    id: 70,
-    punishment: "1 finger",
-    category: "Rock Music",
-    type: "true-false",
-    question: "True or False: AC/DC are an Australian rock band.",
-    answer: "TRUE — formed in Sydney in 1973 by Scottish-born brothers Angus and Malcolm Young."
-  },
-  {
-    id: 71,
-    punishment: "2 fingers",
-    category: "Rock Music",
-    type: "multiple-choice",
-    question: "Who replaced Bon Scott as AC/DC's lead vocalist after Scott's death in February 1980?",
-    options: ["Brian Johnson", "Dave Evans", "Mark Evans", "Rob Bailey"],
-    answer: "Brian Johnson — he recorded Back in Black, released just months after Bon Scott died."
-  },
-  {
-    id: 72,
-    punishment: "1 finger",
-    category: "Rock Music",
-    type: "open",
-    question: "Which band released the 1991 anthem 'Smells Like Teen Spirit', widely regarded as the defining song of grunge?",
-    answer: "Nirvana"
-  },
-  {
-    id: 73,
-    punishment: "3 fingers",
-    category: "Rock Music",
-    type: "multiple-choice",
-    question: "In what year was the band Queen officially formed?",
-    options: ["1966", "1970", "1974", "1978"],
-    answer: "1970 — when Freddie Mercury joined Brian May and Roger Taylor."
-  },
-  {
-    id: 74,
-    punishment: "2 fingers",
-    category: "Rock Music",
-    type: "true-false",
-    question: "True or False: Guns N' Roses' debut album 'Appetite for Destruction' is one of the best-selling debut albums of all time, with over 30 million copies sold.",
-    answer: "TRUE — released in 1987, it remains one of the highest-selling debut albums in history."
-  },
-  {
-    id: 75,
-    punishment: "2 fingers",
-    category: "Rock Music",
-    type: "open",
-    question: "Which rock band features brothers Alex (drums) and Eddie (guitar) as founding members?",
-    answer: "Van Halen — Eddie Van Halen is widely regarded as one of the greatest rock guitarists of all time."
-  },
-  {
-    id: 76,
-    punishment: "1 finger",
-    category: "Rock Music",
-    type: "multiple-choice",
-    question: "Which of these classic songs is by The Rolling Stones?",
-    options: ["Whole Lotta Love", "(I Can't Get No) Satisfaction", "Stairway to Heaven", "Purple Haze"],
-    answer: "(I Can't Get No) Satisfaction — 1965. The others: Whole Lotta Love & Stairway to Heaven are Led Zeppelin; Purple Haze is Jimi Hendrix."
-  },
-
-  // ── METAL MUSIC — ROUND 2 (5 cards) ───────────────────────────
-  {
-    id: 77,
-    punishment: "2 fingers",
-    category: "Metal Music",
-    type: "true-false",
-    question: "True or False: Metallica's famous 'Black Album' is officially self-titled — simply called 'Metallica'.",
-    answer: "TRUE — released in 1991, it is the best-selling metal album of all time."
-  },
-  {
-    id: 78,
-    punishment: "3 fingers",
-    category: "Metal Music",
-    type: "open",
-    question: "Which 1986 Metallica album opens with the song 'Battery' and closes with the instrumental 'Orion'?",
-    answer: "Master of Puppets — widely considered one of the greatest metal albums ever made."
-  },
-  {
-    id: 79,
-    punishment: "2 fingers",
-    category: "Metal Music",
-    type: "true-false",
-    question: "True or False: Judas Priest vocalist Rob Halford is nicknamed 'The Metal God'.",
-    answer: "TRUE — a well-earned title for his legendary multi-octave screaming vocals."
-  },
-  {
-    id: 80,
-    punishment: "2 fingers",
-    category: "Metal Music",
-    type: "multiple-choice",
-    question: "Slipknot's ferocious second studio album (2001) is named after which US state?",
-    options: ["Ohio", "Iowa", "Utah", "Idaho"],
-    answer: "Iowa — notorious for being one of the heaviest and most brutal albums ever recorded."
-  },
-  {
-    id: 81,
-    punishment: "down your drink",
-    category: "Metal Music",
-    type: "open",
-    question: "What is the best-selling heavy metal album of all time?",
-    answer: "Metallica's 'Black Album' (self-titled, 1991) — with over 35 million copies sold. DOWN YOUR DRINK if you didn't get it! 🤘"
-  },
-
-  // ── SCIENCE — ROUND 2 (5 cards) ───────────────────────────────
-  {
-    id: 82,
-    punishment: "2 fingers",
-    category: "Science",
-    type: "multiple-choice",
-    question: "What is the approximate speed of light in a vacuum?",
-    options: ["3,000 km/s", "30,000 km/s", "300,000 km/s", "3,000,000 km/s"],
-    answer: "300,000 km/s (299,792 km/s to be exact) — fast enough to circle the Earth 7.5 times per second."
-  },
-  {
-    id: 83,
-    punishment: "2 fingers",
-    category: "Science",
-    type: "true-false",
-    question: "True or False: Albert Einstein famously failed mathematics at school.",
-    answer: "FALSE — this is a widespread myth. Einstein excelled at mathematics from a very young age."
-  },
-  {
-    id: 84,
-    punishment: "1 finger",
-    category: "Science",
-    type: "open",
-    question: "What is the chemical formula for water?",
-    answer: "H₂O — two hydrogen atoms bonded to one oxygen atom."
-  },
-  {
-    id: 85,
-    punishment: "1 finger",
-    category: "Science",
-    type: "multiple-choice",
-    question: "Which planet in our solar system is known as the Red Planet?",
-    options: ["Venus", "Mars", "Jupiter", "Mercury"],
-    answer: "Mars — its reddish surface comes from iron oxide (rust) in the soil."
-  },
-  {
-    id: 86,
-    punishment: "2 fingers",
-    category: "Science",
-    type: "true-false",
-    question: "True or False: DNA stands for Deoxyribonucleic Acid.",
-    answer: "TRUE — good luck pronouncing that after a few drinks."
-  },
-
-  // ── HISTORY — ROUND 2 (6 cards) ───────────────────────────────
-  {
-    id: 87,
-    punishment: "1 finger",
-    category: "History",
-    type: "multiple-choice",
-    question: "In what year did the RMS Titanic sink on its maiden voyage?",
-    options: ["1908", "1912", "1916", "1920"],
-    answer: "1912 — the night of 14–15 April 1912, in the North Atlantic."
-  },
-  {
-    id: 88,
-    punishment: "1 finger",
-    category: "History",
-    type: "open",
-    question: "Who was the first female Prime Minister of the United Kingdom?",
-    answer: "Margaret Thatcher — served from 1979 to 1990."
-  },
-  {
-    id: 89,
-    punishment: "2 fingers",
-    category: "History",
-    type: "multiple-choice",
-    question: "Which of the Seven Wonders of the Ancient World was located in Alexandria, Egypt?",
-    options: ["The Hanging Gardens", "The Colossus of Rhodes", "The Lighthouse of Alexandria", "The Temple of Artemis"],
-    answer: "The Lighthouse of Alexandria (Pharos of Alexandria) — one of the tallest structures of the ancient world."
-  },
-  {
-    id: 90,
-    punishment: "2 fingers",
-    category: "History",
-    type: "true-false",
-    question: "True or False: The Great Wall of China is visible from space with the naked eye.",
-    answer: "FALSE — one of history's most persistent myths. Multiple astronauts have confirmed it cannot be seen from space unaided."
-  },
-  {
-    id: 91,
-    punishment: "1 finger",
-    category: "History",
-    type: "multiple-choice",
-    question: "Who was the first President of the United States?",
-    options: ["Abraham Lincoln", "Thomas Jefferson", "George Washington", "Benjamin Franklin"],
-    answer: "George Washington — served from 1789 to 1797."
-  },
-  {
-    id: 92,
-    punishment: "1 finger",
-    category: "History",
-    type: "open",
-    question: "In what year did Christopher Columbus first arrive in the Americas?",
-    answer: "1492 — he landed in the Bahamas on 12 October 1492."
-  },
-
-  // ── GENERAL KNOWLEDGE — ROUND 2 (8 cards) ─────────────────────
-  {
-    id: 93,
-    punishment: "1 finger",
-    category: "General Knowledge",
-    type: "multiple-choice",
-    question: "How many colours are there traditionally in a rainbow?",
-    options: ["5", "6", "7", "8"],
-    answer: "7 — Red, Orange, Yellow, Green, Blue, Indigo, Violet. Remember: Roy G. Biv!"
-  },
-  {
-    id: 94,
-    punishment: "2 fingers",
-    category: "General Knowledge",
-    type: "true-false",
-    question: "True or False: Crocodiles cannot stick their tongues out.",
-    answer: "TRUE — their tongues are firmly attached to the roof of their mouths."
-  },
-  {
-    id: 95,
-    punishment: "down your drink",
-    category: "General Knowledge",
-    type: "open",
-    question: "What is traditionally considered the longest river in the world?",
-    answer: "The Nile (~6,650 km) — though some geographers argue for the Amazon. Either way, DOWN YOUR DRINK! 🌊"
-  },
-  {
-    id: 96,
-    punishment: "1 finger",
-    category: "General Knowledge",
-    type: "multiple-choice",
-    question: "How many sides does an octagon have?",
-    options: ["6", "7", "8", "9"],
-    answer: "8 — 'octo' is Latin/Greek for eight. Drink if you got this wrong."
-  },
-  {
-    id: 97,
-    punishment: "down your drink",
-    category: "General Knowledge",
-    type: "true-false",
-    question: "True or False: Goldfish have a memory span of only 3 seconds.",
-    answer: "FALSE — a total myth. Goldfish can actually remember things for months. DOWN YOUR DRINK for believing it! 🐟"
-  },
-  {
-    id: 98,
-    punishment: "1 finger",
-    category: "General Knowledge",
-    type: "multiple-choice",
-    question: "What is the largest country in the world by land area?",
-    options: ["Canada", "China", "Russia", "United States"],
-    answer: "Russia — covering over 17 million km², nearly twice the size of second-place Canada."
-  },
-  {
-    id: 99,
-    punishment: "1 finger",
-    category: "General Knowledge",
-    type: "open",
-    question: "How many strings does a standard guitar have?",
-    answer: "6"
-  },
-  {
-    id: 100,
-    punishment: "down your drink",
-    category: "General Knowledge",
-    type: "open",
-    question: "Name all three traditional primary colours used in art and painting.",
-    answer: "Red, blue, and yellow — all three correct? DOWN YOUR DRINK, you absolute genius! 🎨"
-  },
+  // ══════════════ GENERAL KNOWLEDGE (166–200) ══════════════
+  { id: 166, punishment: "1 finger", category: "General Knowledge", type: "open", question: "What is the capital city of the United Kingdom?", answer: "London" },
+  { id: 167, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "Which of the UK's four constituent countries has the largest population?", answer: "England" },
+  { id: 168, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "In what year did the UK introduce the 12-sided £1 coin, replacing the old round pound?", answer: "2017" },
+  { id: 169, punishment: "1 finger", category: "General Knowledge", type: "open", question: "What does 'NHS' stand for?", answer: "National Health Service" },
+  { id: 170, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the minimum age to hold a full UK driving licence for a car?", answer: "17" },
+  { id: 171, punishment: "2 fingers", category: "General Knowledge", type: "true-false", question: "True or False: 'Big Ben' technically refers to the clock tower itself, not the bell inside it.", answer: "FALSE — Big Ben is the bell; the tower is officially the Elizabeth Tower." },
+  { id: 172, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the tallest mountain in the UK?", answer: "Ben Nevis" },
+  { id: 173, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "Which UK sitcom features David Brent and Tim Canterbury, set in a Slough paper company?", answer: "The Office (UK)" },
+  { id: 174, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the name of the traditional British meal involving tea, sandwiches and scones, usually served mid-afternoon?", answer: "Afternoon tea" },
+  { id: 175, punishment: "2 fingers", category: "General Knowledge", type: "multiple-choice", question: "Which of these is a traditional British dessert made with suet and dried fruit, served at Christmas?", options: ["Eton Mess", "Christmas Pudding", "Trifle", "Bakewell Tart"], answer: "Christmas Pudding" },
+  { id: 176, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the UK's best-selling daily newspaper by circulation, historically a tabloid?", answer: "The Sun" },
+  { id: 177, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the name of the famous prehistoric stone circle monument located in Wiltshire, England?", answer: "Stonehenge" },
+  { id: 178, punishment: "3 fingers", category: "General Knowledge", type: "open", question: "In what year did the London Underground — the world's first underground railway — open?", answer: "1863" },
+  { id: 179, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the traditional condiment made from fermented malt, often paired with fish and chips?", answer: "Malt vinegar" },
+  { id: 180, punishment: "2 fingers", category: "General Knowledge", type: "true-false", question: "True or False: The Loch Ness Monster is said to reside in a loch in Scotland.", answer: "TRUE" },
+  { id: 181, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the name of the official residence of the UK Prime Minister?", answer: "10 Downing Street" },
+  { id: 182, punishment: "3 fingers", category: "General Knowledge", type: "open", question: "The classic sitcom 'Fawlty Towers' is set in a hotel in which English seaside town?", answer: "Torquay" },
+  { id: 183, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the name of the monarch's official London residence, used for state functions?", answer: "Buckingham Palace" },
+  { id: 184, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "Which UK city is nicknamed the 'Second City' of England?", answer: "Birmingham" },
+  { id: 185, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "Wimbledon's Centre Court had a major addition in 2009 allowing play to continue during rain. What was it?", answer: "A retractable roof" },
+  { id: 186, punishment: "2 fingers", category: "General Knowledge", type: "multiple-choice", question: "Which of these cities is NOT part of the United Kingdom?", options: ["Cardiff", "Edinburgh", "Dublin", "Belfast"], answer: "Dublin — capital of the Republic of Ireland, which is not part of the UK." },
+  { id: 187, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the name of the classic English breakfast dish of eggs, bacon, sausage, beans and toast?", answer: "A Full English Breakfast" },
+  { id: 188, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the traditional format of a Test cricket match, in terms of number of days?", answer: "5 days" },
+  { id: 189, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "Which British author wrote the 'Harry Potter' series?", answer: "J. K. Rowling" },
+  { id: 190, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is London's famous red mode of public transport, with two levels of seating?", answer: "The double-decker bus" },
+  { id: 191, punishment: "2 fingers", category: "General Knowledge", type: "true-false", question: "True or False: Fish and chips is considered one of the UK's national dishes.", answer: "TRUE" },
+  { id: 192, punishment: "3 fingers", category: "General Knowledge", type: "open", question: "The London Marathon traditionally finishes on which famous ceremonial avenue near Buckingham Palace?", answer: "The Mall" },
+  { id: 193, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "Which UK city hosted the 2012 Summer Olympics?", answer: "London" },
+  { id: 194, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the name of the famous British music festival held annually near Pilton, Somerset?", answer: "Glastonbury Festival" },
+  { id: 195, punishment: "shot", category: "General Knowledge", type: "open", question: "What was the ancient Roman name for the city of London?", answer: "Londinium" },
+  { id: 196, punishment: "2 fingers", category: "General Knowledge", type: "open", question: "What is the name of the classic red telephone box design that's become a symbol of British culture?", answer: "The K6 (accept: 'the red telephone box')" },
+  { id: 197, punishment: "3 fingers", category: "General Knowledge", type: "open", question: "What does 'BBC' stand for?", answer: "British Broadcasting Corporation" },
+  { id: 198, punishment: "down your drink", category: "General Knowledge", type: "open", question: "Which British Prime Minister served the shortest term in history, lasting only 49 days in 2022?", answer: "Liz Truss. DOWN YOUR DRINK! 🥴" },
+  { id: 199, punishment: "3 fingers", category: "General Knowledge", type: "open", question: "What is the official job title of the person responsible for caring for the ravens at the Tower of London?", answer: "The Ravenmaster" },
+  { id: 200, punishment: "down your drink", category: "General Knowledge", type: "open", question: "What is the name of the ancient stone circle monument in Wiltshire, believed to have been built around 2500 BC?", answer: "Stonehenge. Last question — FINISH YOUR DRINK! 🏆" },
 
 ];
 // ════════════════════════════════════════════════════════════════
@@ -1117,7 +608,28 @@ const QUESTIONS = [
 // ════════════════════════════════════════════════════════════════
 
 
-// ── Helpers ──────────────────────────────────────────────────────
+// ── Persistence helpers ─────────────────────────────────────────
+const STORAGE_KEY = "stagQuizState_v2";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveState(state) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) { /* ignore quota errors */ }
+}
+
+function clearState() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+}
 
 function shuffle(arr) {
   const a = [...arr];
@@ -1128,23 +640,39 @@ function shuffle(arr) {
   return a;
 }
 
+function buildNewGame(players) {
+  const order = shuffle(QUESTIONS.map(q => q.id));
+  const assignments = {};
+  order.forEach(id => {
+    assignments[id] = Math.floor(Math.random() * players.length);
+  });
+  return {
+    players,
+    order,
+    assignments,
+    currentIndex: 0,
+    phase: "accept",
+    gameStarted: true,
+  };
+}
+
 const PUNISHMENT_THEME = {
-  "1 finger":        { cls: "p-1f",   emoji: "🍺", label: "Punishment" },
-  "2 fingers":       { cls: "p-2f",   emoji: "🍻", label: "Punishment" },
-  "3 fingers":       { cls: "p-3f",   emoji: "🔥", label: "Punishment" },
-  "shot":            { cls: "p-shot", emoji: "🥃", label: "Punishment" },
-  "down your drink": { cls: "p-dyd",  emoji: "💀", label: "Punishment", drunk: true },
+  "1 finger":        { cls: "p-1f",   emoji: "🍺" },
+  "2 fingers":       { cls: "p-2f",   emoji: "🍻" },
+  "3 fingers":       { cls: "p-3f",   emoji: "🔥" },
+  "shot":            { cls: "p-shot", emoji: "🥃" },
+  "down your drink": { cls: "p-dyd",  emoji: "💀", drunk: true },
 };
 
 const CAT_ICON = {
-  "Portuguese Football": "⚽",
-  "Sporting CP":         "🦁",
-  "Portugal":            "🇵🇹",
-  "Rock Music":          "🎸",
-  "Metal Music":         "🤘",
-  "Science":             "🔬",
-  "History":             "📜",
-  "General Knowledge":   "🧠",
+  "Chelsea & Football": "⚽",
+  "Indie Music":        "🎸",
+  "UK History":         "📜",
+  "Science":            "🔬",
+  "In The News":        "📰",
+  "London & Bromley":   "🏙️",
+  "Insurance":          "📋",
+  "General Knowledge":  "🧠",
 };
 
 const TYPE_LABEL = {
@@ -1153,13 +681,15 @@ const TYPE_LABEL = {
   "multiple-choice": "Multiple Choice",
 };
 
+const QUESTIONS_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
 // ── Components ───────────────────────────────────────────────────
 
 function PunishmentBadge({ punishment }) {
   const t = PUNISHMENT_THEME[punishment] || PUNISHMENT_THEME["1 finger"];
   return (
     <div className={`punishment-badge ${t.cls} ${t.drunk ? "drunk" : ""}`}>
-      <div className="p-eyebrow">{t.label}</div>
+      <div className="p-eyebrow">Punishment</div>
       <div className="p-title">{punishment.toUpperCase()}</div>
       <span className="p-emoji">{t.emoji}</span>
     </div>
@@ -1175,17 +705,16 @@ function CategoryBadge({ category }) {
   );
 }
 
-function Card({ card, phase, onAccept, onReveal, onNext, cardKey }) {
+function Card({ card, phase, playerName, onAccept, onReveal, onNext }) {
   return (
-    <div className="card" key={cardKey}>
+    <div className="card">
       <PunishmentBadge punishment={card.punishment} />
       <CategoryBadge category={card.category} />
 
-      {/* PHASE 1 — Accept */}
       {phase === "accept" && (
         <>
           <div className="hidden-box">
-            🔒 Can you handle it?<br />Tap Accept to see your question…
+            🔒 {playerName}, can you handle it?<br />Tap Accept to see your question…
           </div>
           <button className="btn btn-accept" onClick={onAccept}>
             ✊ Accept
@@ -1193,7 +722,6 @@ function Card({ card, phase, onAccept, onReveal, onNext, cardKey }) {
         </>
       )}
 
-      {/* PHASE 2 & 3 — Question visible */}
       {phase !== "accept" && (
         <div className="q-section">
           <div className="type-label">{TYPE_LABEL[card.type] || card.type}</div>
@@ -1211,14 +739,12 @@ function Card({ card, phase, onAccept, onReveal, onNext, cardKey }) {
         </div>
       )}
 
-      {/* PHASE 2 — Reveal button */}
       {phase === "question" && (
         <button className="btn btn-reveal" onClick={onReveal}>
           👁 Reveal Answer
         </button>
       )}
 
-      {/* PHASE 3 — Answer + Next */}
       {phase === "answer" && (
         <>
           <div className="answer-box">
@@ -1234,19 +760,141 @@ function Card({ card, phase, onAccept, onReveal, onNext, cardKey }) {
   );
 }
 
-function FinishedScreen({ onRestart }) {
+function FinishedScreen({ totalPlayers, onReplaySamePlayers, onNewGame }) {
   return (
     <div className="finished">
       <div className="finished-emoji">🏆</div>
       <div className="finished-title">Quiz Complete!</div>
       <div className="finished-sub">
-        All 50 questions done.<br />
+        All 200 questions done.<br />
         Hope you're all still standing… 🍺<br />
-        Time to do it all again.
+        Time to do it all again?
       </div>
       <div className="finished-btns">
-        <button className="btn btn-accept" onClick={onRestart}>
-          🔄 Play Again (Reshuffled)
+        <button className="btn btn-accept" onClick={onReplaySamePlayers}>
+          🔄 Play Again (Same Players)
+        </button>
+        <button className="btn btn-ghost" onClick={onNewGame}>
+          👥 New Game (Change Players)
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── Setup Screen ─────────────────────────────────────────────────
+
+function SetupScreen({ onStart }) {
+  const [players, setPlayers] = React.useState([]);
+  const [name, setName] = React.useState("");
+
+  const addPlayer = () => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    setPlayers(p => [...p, trimmed]);
+    setName("");
+  };
+
+  const removePlayer = (idx) => {
+    setPlayers(p => p.filter((_, i) => i !== idx));
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") addPlayer();
+  };
+
+  return (
+    <div className="setup">
+      <div>
+        <div className="setup-title">🍺 Stag Do Quiz</div>
+        <div className="setup-sub">200 questions. Enter everyone playing — each card gets randomly assigned to someone in the group.</div>
+      </div>
+
+      <div className="input-row">
+        <input
+          className="text-input"
+          placeholder="Enter a name…"
+          value={name}
+          onChange={e => setName(e.target.value)}
+          onKeyDown={handleKeyDown}
+        />
+        <button className="add-btn" onClick={addPlayer}>+</button>
+      </div>
+
+      <div className="player-list">
+        {players.length === 0 && <div className="empty-hint">No players added yet</div>}
+        {players.map((p, i) => (
+          <div className="player-chip" key={i}>
+            {p}
+            <button onClick={() => removePlayer(i)}>✕</button>
+          </div>
+        ))}
+      </div>
+
+      <button
+        className="btn btn-accept"
+        disabled={players.length < 2}
+        onClick={() => onStart(players)}
+      >
+        🚀 Start Game
+      </button>
+      {players.length < 2 && (
+        <div className="empty-hint" style={{ textAlign: "center" }}>Add at least 2 players to start</div>
+      )}
+    </div>
+  );
+}
+
+// ── Settings Screen ──────────────────────────────────────────────
+
+function SettingsScreen({ state, onClose, onResetProgress, onNewGame }) {
+  const completed = state.currentIndex;
+  const total = state.order.length;
+
+  const handleReset = () => {
+    if (window.confirm("Reset progress? This restarts the quiz from question 1. Your player list stays the same.")) {
+      onResetProgress();
+    }
+  };
+
+  const handleNewGame = () => {
+    if (window.confirm("Start a brand new game? This clears the player list and all progress.")) {
+      onNewGame();
+    }
+  };
+
+  return (
+    <div className="settings">
+      <div className="settings-header">
+        <button className="back-btn" onClick={onClose}>←</button>
+        <div className="settings-title">Settings</div>
+      </div>
+
+      <div className="settings-card">
+        <h3>Progress</h3>
+        <div className="stat-row"><span>Questions completed</span><b>{completed} / {total}</b></div>
+        <div className="stat-row"><span>Players</span><b>{state.players.length}</b></div>
+      </div>
+
+      <div className="settings-card">
+        <h3>Players</h3>
+        <div className="settings-players">
+          {state.players.map((p, i) => (
+            <span className="settings-chip" key={i}>{p}</span>
+          ))}
+        </div>
+      </div>
+
+      <div className="settings-card danger-zone">
+        <h3>Reset Options</h3>
+        <div className="danger-hint">
+          Testing or starting a fresh round? Reset progress to shuffle and start over from question 1 with the same players. Or start a completely new game to change who's playing.
+        </div>
+        <button className="btn btn-danger btn-sm" onClick={handleReset}>
+          ↺ Reset Progress
+        </button>
+        <button className="btn btn-ghost btn-sm" onClick={handleNewGame}>
+          👥 New Game (Change Players)
         </button>
       </div>
     </div>
@@ -1256,65 +904,107 @@ function FinishedScreen({ onRestart }) {
 // ── Main App ─────────────────────────────────────────────────────
 
 function App() {
-  const [cards, setCards] = React.useState(() => shuffle(QUESTIONS));
-  const [idx,   setIdx]   = React.useState(0);
-  const [phase, setPhase] = React.useState("accept"); // accept | question | answer
-  const [done,  setDone]  = React.useState(false);
+  const [state, setState] = React.useState(() => loadState());
+  const [showSettings, setShowSettings] = React.useState(false);
 
-  const card = cards[idx];
-
-  const handleAccept = () => setPhase("question");
-  const handleReveal = () => setPhase("answer");
-  const handleNext   = () => {
-    if (idx + 1 >= cards.length) {
-      setDone(true);
-    } else {
-      setIdx(i => i + 1);
-      setPhase("accept");
+  // Persist to localStorage whenever state changes
+  React.useEffect(() => {
+    if (state && state.gameStarted) {
+      saveState(state);
     }
-  };
-  const handleRestart = () => {
-    setCards(shuffle(QUESTIONS));
-    setIdx(0);
-    setPhase("accept");
-    setDone(false);
+  }, [state]);
+
+  const handleStartGame = (players) => {
+    const newGame = buildNewGame(players);
+    setState(newGame);
   };
 
-  if (done) return <FinishedScreen onRestart={handleRestart} />;
+  const handleAccept = () => setState(s => ({ ...s, phase: "question" }));
+  const handleReveal = () => setState(s => ({ ...s, phase: "answer" }));
+  const handleNext = () => {
+    setState(s => ({ ...s, currentIndex: s.currentIndex + 1, phase: "accept" }));
+  };
 
-  const pct = Math.round(((idx + 1) / cards.length) * 100);
+  const handleResetProgress = () => {
+    setState(s => {
+      const fresh = buildNewGame(s.players);
+      return fresh;
+    });
+    setShowSettings(false);
+  };
+
+  const handleNewGame = () => {
+    clearState();
+    setState(null);
+    setShowSettings(false);
+  };
+
+  const handleReplaySamePlayers = () => {
+    setState(s => buildNewGame(s.players));
+  };
+
+  // ── No game in progress → Setup screen ──
+  if (!state || !state.gameStarted) {
+    return <SetupScreen onStart={handleStartGame} />;
+  }
+
+  // ── Settings overlay ──
+  if (showSettings) {
+    return (
+      <SettingsScreen
+        state={state}
+        onClose={() => setShowSettings(false)}
+        onResetProgress={handleResetProgress}
+        onNewGame={handleNewGame}
+      />
+    );
+  }
+
+  // ── Finished ──
+  if (state.currentIndex >= state.order.length) {
+    return (
+      <FinishedScreen
+        totalPlayers={state.players.length}
+        onReplaySamePlayers={handleReplaySamePlayers}
+        onNewGame={handleNewGame}
+      />
+    );
+  }
+
+  const currentId = state.order[state.currentIndex];
+  const card = QUESTIONS_BY_ID[currentId];
+  const playerIdx = state.assignments[currentId] ?? 0;
+  const playerName = state.players[playerIdx] || "Someone";
+  const pct = Math.round(((state.currentIndex + 1) / state.order.length) * 100);
 
   return (
     <div className="app">
-      {/* Header */}
       <div className="header">
         <h1>🍺 Stag Do Quiz</h1>
         <p>drink up, lads</p>
+        <button className="gear-btn" onClick={() => setShowSettings(true)}>⚙️</button>
       </div>
 
-      {/* Progress */}
       <div className="progress-wrap">
-        <div className="progress-label">Question {idx + 1} of {cards.length}</div>
+        <div className="progress-label">Question {state.currentIndex + 1} of {state.order.length}</div>
         <div className="progress-track">
           <div className="progress-fill" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
-      {/* Card — key forces remount/animation on each new card */}
+      <div className="turn-banner">
+        🎯 It's <b>{playerName}</b>'s question!
+      </div>
+
       <Card
-        key={idx}
-        cardKey={idx}
+        key={currentId}
         card={card}
-        phase={phase}
+        phase={state.phase}
+        playerName={playerName}
         onAccept={handleAccept}
         onReveal={handleReveal}
         onNext={handleNext}
       />
-
-      {/* Restart */}
-      <button className="btn btn-ghost" onClick={handleRestart}>
-        ↺ Restart &amp; Reshuffle
-      </button>
     </div>
   );
 }
