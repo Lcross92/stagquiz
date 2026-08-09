@@ -293,6 +293,33 @@
     .btn-reveal  { background: linear-gradient(135deg, #0369a1, #0c4a6e); color: #fff; }
     .btn-next    { background: linear-gradient(135deg, #15803d, #166534); color: #fff; }
     .btn-danger  { background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #fff; }
+    .btn-pass    {
+      background: transparent;
+      border: 1.5px solid #374151;
+      color: #9ca3af;
+      font-size: 0.9rem;
+      padding: 13px 20px;
+    }
+    .btn-pass:active { filter: brightness(1.4); background: #111827; }
+    .declined-hint {
+      font-size: 0.8rem;
+      color: #f59e0b;
+      background: #451a03;
+      border: 1px solid #92400e;
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    .forced-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fca5a5;
+      background: #450a0a;
+      border: 1px solid #991b1b;
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-align: center;
+    }
     .btn-ghost   {
       background: transparent;
       border: 1px solid #1f2937;
@@ -709,6 +736,9 @@ function buildNewGame(players) {
     currentIndex: 0,
     phase: "accept",
     selected: null,
+    currentPlayerIndex: assignments[order[0]] ?? 0,
+    declined: [],
+    forcedFinal: false,
     gameStarted: true,
   };
 }
@@ -789,7 +819,7 @@ function getCorrectIndex(card) {
   return typeof card.correctIndex === "number" ? card.correctIndex : -1;
 }
 
-function Card({ card, phase, playerName, selected, onAccept, onAnswer, onNext }) {
+function Card({ card, phase, playerName, selected, declinedNames, forcedFinal, onAccept, onPass, onAnswer, onNext }) {
   const options = getCardOptions(card);
   const correctIndex = getCorrectIndex(card);
   const answered = phase === "answered";
@@ -805,9 +835,24 @@ function Card({ card, phase, playerName, selected, onAccept, onAnswer, onNext })
           <div className="hidden-box">
             🔒 {playerName}, can you handle it?<br />Tap Accept to see your question…
           </div>
+          {declinedNames && declinedNames.length > 0 && (
+            <div className="declined-hint">
+              😬 Already passed: {declinedNames.join(', ')}
+            </div>
+          )}
+          {forcedFinal && (
+            <div className="forced-hint">
+              🚫 No more passing — {playerName}, you're up!
+            </div>
+          )}
           <button className="btn btn-accept" onClick={onAccept}>
             ✊ Accept
           </button>
+          {!forcedFinal && (
+            <button className="btn btn-pass" onClick={onPass}>
+              🙅 Pass to someone else
+            </button>
+          )}
         </>
       )}
 
@@ -1040,7 +1085,39 @@ function App() {
   const handleAccept = () => setState(s => ({ ...s, phase: "question", selected: null }));
   const handleAnswer = (idx) => setState(s => ({ ...s, phase: "answered", selected: idx }));
   const handleNext = () => {
-    setState(s => ({ ...s, currentIndex: s.currentIndex + 1, phase: "accept", selected: null }));
+    setState(s => {
+      const nextIndex = s.currentIndex + 1;
+      const nextId = s.order[nextIndex];
+      const basePlayer = nextId !== undefined ? (s.assignments[nextId] ?? 0) : 0;
+      return {
+        ...s,
+        currentIndex: nextIndex,
+        phase: "accept",
+        selected: null,
+        currentPlayerIndex: basePlayer,
+        declined: [],
+        forcedFinal: false,
+      };
+    });
+  };
+
+  // Player passes on their question — reassign to a random player who hasn't
+  // already declined this card. If everyone has declined, force a final pick
+  // (no more passing) so the game can't loop forever.
+  const handlePass = () => {
+    setState(s => {
+      const current = s.currentPlayerIndex;
+      const newDeclined = [...(s.declined || []), current];
+      const pool = s.players.map((_, i) => i).filter(i => !newDeclined.includes(i));
+      if (pool.length > 0) {
+        const next = pool[Math.floor(Math.random() * pool.length)];
+        return { ...s, currentPlayerIndex: next, declined: newDeclined, forcedFinal: false };
+      }
+      // Everyone in the group has passed on this one — force a final random
+      // player who has to accept, no more dodging.
+      const forced = Math.floor(Math.random() * s.players.length);
+      return { ...s, currentPlayerIndex: forced, declined: [], forcedFinal: true };
+    });
   };
 
   const handleResetProgress = () => {
@@ -1091,8 +1168,9 @@ function App() {
 
   const currentId = state.order[state.currentIndex];
   const card = QUESTIONS_BY_ID[currentId];
-  const playerIdx = state.assignments[currentId] ?? 0;
+  const playerIdx = state.currentPlayerIndex ?? state.assignments[currentId] ?? 0;
   const playerName = state.players[playerIdx] || "Someone";
+  const declinedNames = (state.declined || []).map(i => state.players[i]).filter(Boolean);
   const pct = Math.round(((state.currentIndex + 1) / state.order.length) * 100);
 
   return (
@@ -1120,7 +1198,10 @@ function App() {
         phase={state.phase}
         selected={state.selected}
         playerName={playerName}
+        declinedNames={declinedNames}
+        forcedFinal={!!state.forcedFinal}
         onAccept={handleAccept}
+        onPass={handlePass}
         onAnswer={handleAnswer}
         onNext={handleNext}
       />
