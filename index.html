@@ -7,6 +7,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.15.2/mqtt.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; overscroll-behavior: none; }
@@ -329,6 +330,107 @@
       border-radius: 12px;
     }
     .btn-ghost:active { filter: brightness(1.3); }
+
+    /* ── Shared session ── */
+    .mode-hint {
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-align: center;
+      margin-top: -8px;
+    }
+    .conn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .conn-pill {
+      flex: 1;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      text-align: center;
+      border: 1px solid;
+    }
+    .conn-live  { background: #052e16; border-color: #166534; color: #4ade80; }
+    .conn-wait  { background: #1c1917; border-color: #44403c; color: #a8a29e; }
+    .conn-error { background: #450a0a; border-color: #991b1b; color: #fca5a5; }
+    .invite-btn {
+      background: #1e1b4b;
+      border: 1px solid #4338ca;
+      color: #c7d2fe;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .invite-btn:active { filter: brightness(1.3); }
+
+    .share-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 12, 0.88);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .share-card {
+      background: #0f0f1e;
+      border: 1px solid #1e1e3a;
+      border-radius: 22px;
+      padding: 22px 18px;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: cardIn 0.25s ease;
+    }
+    .share-title { font-size: 1.25rem; font-weight: 900; color: #a78bfa; text-align: center; }
+    .share-sub { font-size: 0.82rem; color: #6b7280; text-align: center; line-height: 1.5; }
+    .room-code-box {
+      background: #1e1b4b;
+      border: 2px solid #4338ca;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .room-code-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 2px; color: #818cf8; margin-bottom: 4px; }
+    .room-code { font-size: 2.4rem; font-weight: 900; letter-spacing: 6px; color: #fff; }
+    .share-url {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.72rem;
+      color: #9ca3af;
+      word-break: break-all;
+      text-align: center;
+    }
+
+    .join-status, .join-failed {
+      background: #0f0f1e;
+      border: 1px solid #1e1e3a;
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+    .join-spinner {
+      font-size: 2rem;
+      color: #7c3aed;
+      animation: spin 1.4s linear infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .btn-sm { padding: 12px 16px; font-size: 0.85rem; }
 
     /* ── Finished screen ── */
@@ -839,7 +941,8 @@ function shuffle(arr) {
   return a;
 }
 
-function buildNewGame(players) {
+function buildNewGame(players, opts) {
+  const options = opts || {};
   const order = shuffle(QUESTIONS.map(q => q.id));
   const assignments = {};
   order.forEach(id => {
@@ -856,7 +959,84 @@ function buildNewGame(players) {
     declined: [],
     forcedFinal: false,
     gameStarted: true,
+    roomCode: options.roomCode || null,
+    version: 1,
+    originDevice: DEVICE_ID,
   };
+}
+
+// ── Shared session (multi-phone sync) ───────────────────────────
+// GitHub Pages is static-only, so there's no server to hold shared state.
+// Instead every phone connects to a free public MQTT broker and we broadcast
+// the whole game state on each action, using a *retained* message so that a
+// phone joining midway instantly receives the current state.
+
+const SYNC_BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt",
+  "wss://test.mosquitto.org:8081/mqtt",
+];
+
+const TOPIC_PREFIX = "joesstagquiz/v1";
+
+// Unambiguous alphabet — no I/L/O/0/1, so codes are easy to shout across a pub.
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+function makeRoomCode() {
+  let out = "";
+  for (let i = 0; i < 4; i++) {
+    out += CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)];
+  }
+  return out;
+}
+
+const DEVICE_ID = (() => {
+  try {
+    let id = localStorage.getItem("stagQuizDeviceId");
+    if (!id) {
+      id = Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("stagQuizDeviceId", id);
+    }
+    return id;
+  } catch (e) {
+    return Math.random().toString(36).slice(2, 10);
+  }
+})();
+
+function roomTopic(code) {
+  return `${TOPIC_PREFIX}/${code}/state`;
+}
+
+function getRoomFromUrl() {
+  const m = (window.location.hash || "").match(/room=([A-Z0-9]{4})/i);
+  return m ? m[1].toUpperCase() : null;
+}
+
+function setRoomInUrl(code) {
+  try {
+    if (code) {
+      window.history.replaceState(null, "", `#room=${code}`);
+    } else {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  } catch (e) {}
+}
+
+function shareUrlFor(code) {
+  return `${window.location.origin}${window.location.pathname}#room=${code}`;
+}
+
+// Decide whether an incoming synced state should replace what we have.
+// Higher version wins; ties broken deterministically by device id so every
+// phone converges on the same answer even in a photo-finish.
+function shouldAcceptRemote(local, remote) {
+  if (!remote || typeof remote.version !== "number") return false;
+  if (!local || typeof local.version !== "number") return true;
+  if (remote.version > local.version) return true;
+  if (remote.version === local.version) {
+    return String(remote.originDevice || "") > String(local.originDevice || "");
+  }
+  return false;
 }
 
 const PUNISHMENT_THEME = {
@@ -1086,7 +1266,7 @@ function SetupScreen({ onStart }) {
     <div className="setup">
       <div>
         <div className="setup-title">🍺 Joe's Stag Do Quiz</div>
-        <div className="setup-sub">200 questions. Enter everyone playing — each card gets randomly assigned to someone in the group.</div>
+        <div className="setup-sub">300 questions. Enter everyone playing — each card gets randomly assigned to someone in the group.</div>
       </div>
 
       <div className="input-row">
@@ -1113,10 +1293,20 @@ function SetupScreen({ onStart }) {
       <button
         className="btn btn-accept"
         disabled={players.length < 2}
-        onClick={() => onStart(players)}
+        onClick={() => onStart(players, true)}
       >
-        🚀 Start Game
+        📲 Start Shared Session
       </button>
+      <div className="mode-hint">Everyone gets a link — all phones stay in sync</div>
+
+      <button
+        className="btn btn-ghost"
+        disabled={players.length < 2}
+        onClick={() => onStart(players, false)}
+      >
+        📱 Just this phone
+      </button>
+
       {players.length < 2 && (
         <div className="empty-hint" style={{ textAlign: "center" }}>Add at least 2 players to start</div>
       )}
@@ -1153,7 +1343,18 @@ function SettingsScreen({ state, onClose, onResetProgress, onNewGame }) {
         <h3>Progress</h3>
         <div className="stat-row"><span>Questions completed</span><b>{completed} / {total}</b></div>
         <div className="stat-row"><span>Players</span><b>{state.players.length}</b></div>
+        <div className="stat-row">
+          <span>Session</span>
+          <b>{state.roomCode ? `Shared · Room ${state.roomCode}` : "This phone only"}</b>
+        </div>
       </div>
+
+      {state.roomCode && (
+        <div className="settings-card">
+          <h3>Share link</h3>
+          <div className="share-url">{shareUrlFor(state.roomCode)}</div>
+        </div>
+      )}
 
       <div className="settings-card">
         <h3>Players</h3>
@@ -1182,26 +1383,246 @@ function SettingsScreen({ state, onClose, onResetProgress, onNewGame }) {
 
 // ── Main App ─────────────────────────────────────────────────────
 
+// Manages the live connection for a shared session. Everything is broadcast as
+// a retained message, so a phone that joins late immediately gets current state.
+function useSharedSession({ roomCode, onRemoteState }) {
+  const [status, setStatus] = React.useState("idle");
+  const clientRef = React.useRef(null);
+  const publishRef = React.useRef(null);
+  const onRemoteRef = React.useRef(onRemoteState);
+  onRemoteRef.current = onRemoteState;
+
+  React.useEffect(() => {
+    if (!roomCode) { setStatus("idle"); return; }
+    if (typeof mqtt === "undefined") { setStatus("error"); return; }
+
+    let cancelled = false;
+    const topic = roomTopic(roomCode);
+
+    function tryConnect(idx) {
+      if (cancelled) return;
+      if (idx >= SYNC_BROKERS.length) { setStatus("error"); return; }
+      setStatus("connecting");
+
+      const client = mqtt.connect(SYNC_BROKERS[idx], {
+        connectTimeout: 8000,
+        reconnectPeriod: 3000,
+        // Native timers avoid Web Worker / CSP issues in some mobile browsers.
+        // If a backgrounded tab gets throttled and drops, the reconnect handler
+        // re-subscribes and the retained message restores state immediately.
+        timerVariant: "native",
+        clientId: "sq_" + DEVICE_ID + "_" + Math.random().toString(16).slice(2, 8),
+      });
+      clientRef.current = client;
+
+      let settled = false;
+      const failover = setTimeout(() => {
+        if (!settled && !cancelled) {
+          try { client.end(true); } catch (e) {}
+          tryConnect(idx + 1);
+        }
+      }, 9000);
+
+      client.on("connect", () => {
+        settled = true;
+        clearTimeout(failover);
+        if (cancelled) return;
+        setStatus("live");
+        client.subscribe(topic, { qos: 0 });
+      });
+
+      client.on("message", (t, payload) => {
+        if (t !== topic) return;
+        const txt = payload.toString();
+        if (!txt) return;
+        try {
+          onRemoteRef.current && onRemoteRef.current(JSON.parse(txt));
+        } catch (e) {}
+      });
+
+      client.on("reconnect", () => { if (!cancelled && settled) setStatus("connecting"); });
+      client.on("error", () => {});
+    }
+
+    publishRef.current = (st) => {
+      const c = clientRef.current;
+      if (!c || !c.connected) return;
+      try {
+        c.publish(topic, JSON.stringify(st), { retain: true, qos: 0 });
+      } catch (e) {}
+    };
+
+    tryConnect(0);
+
+    return () => {
+      cancelled = true;
+      publishRef.current = null;
+      try { if (clientRef.current) clientRef.current.end(true); } catch (e) {}
+      clientRef.current = null;
+    };
+  }, [roomCode]);
+
+  return { status, publishRef };
+}
+
+function ConnectionPill({ status, roomCode }) {
+  const map = {
+    live:       { cls: "conn-live",  text: `● LIVE · Room ${roomCode}` },
+    connecting: { cls: "conn-wait",  text: "◌ Connecting…" },
+    error:      { cls: "conn-error", text: "⚠ Offline — this phone only" },
+    idle:       { cls: "conn-wait",  text: "◌ …" },
+  };
+  const s = map[status] || map.idle;
+  return <div className={`conn-pill ${s.cls}`}>{s.text}</div>;
+}
+
+function SharePanel({ roomCode, onClose }) {
+  const [copied, setCopied] = React.useState(false);
+  const url = shareUrlFor(roomCode);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (e) {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="share-overlay">
+      <div className="share-card">
+        <div className="share-title">📲 Get everyone in</div>
+        <div className="share-sub">Send this link to the lads. Whoever opens it sees the same question, live.</div>
+
+        <div className="room-code-box">
+          <div className="room-code-label">Room code</div>
+          <div className="room-code">{roomCode}</div>
+        </div>
+
+        <div className="share-url">{url}</div>
+
+        <button className="btn btn-accept" onClick={copy}>
+          {copied ? "✅ Copied!" : "🔗 Copy link"}
+        </button>
+        <button className="btn btn-ghost" onClick={onClose}>Done</button>
+      </div>
+    </div>
+  );
+}
+
+function JoinScreen({ roomCode, status, failed, onCancel }) {
+  return (
+    <div className="setup">
+      <div>
+        <div className="setup-title">🍺 Joe's Stag Do Quiz</div>
+        <div className="setup-sub">Joining room <b>{roomCode}</b>…</div>
+      </div>
+
+      {!failed ? (
+        <div className="join-status">
+          <div className="join-spinner">◌</div>
+          <div>{status === "live" ? "Connected — waiting for the game…" : "Connecting…"}</div>
+        </div>
+      ) : (
+        <div className="join-failed">
+          <div style={{ fontSize: "1.6rem", marginBottom: 8 }}>🤔</div>
+          <div><b>No game found in room {roomCode}</b></div>
+          <div style={{ fontSize: "0.85rem", color: "#6b7280", marginTop: 8, lineHeight: 1.5 }}>
+            Either the host hasn't started yet, or the code is wrong. Ask them to re-send the link.
+          </div>
+        </div>
+      )}
+
+      <button className="btn btn-ghost" onClick={onCancel}>
+        ← Start my own game instead
+      </button>
+    </div>
+  );
+}
+
 function App() {
   const [state, setState] = React.useState(() => loadState());
   const [showSettings, setShowSettings] = React.useState(false);
+  const [showShare, setShowShare] = React.useState(false);
+  const [joinFailed, setJoinFailed] = React.useState(false);
 
-  // Persist to localStorage whenever state changes
-  React.useEffect(() => {
-    if (state && state.gameStarted) {
-      saveState(state);
+  // If the URL carries a room code we don't already have a game for, we're a joiner.
+  const [pendingRoom, setPendingRoom] = React.useState(() => {
+    const urlRoom = getRoomFromUrl();
+    const saved = loadState();
+    if (urlRoom && (!saved || saved.roomCode !== urlRoom)) return urlRoom;
+    return null;
+  });
+
+  const pendingRoomRef = React.useRef(pendingRoom);
+  pendingRoomRef.current = pendingRoom;
+
+  const activeRoom = pendingRoom || (state && state.roomCode) || null;
+
+  const handleRemoteState = React.useCallback((remote) => {
+    if (!remote || !remote.gameStarted) return;
+    setState(local => {
+      // Freshly joining — take whatever the room already has.
+      if (pendingRoomRef.current) return remote;
+      if (!shouldAcceptRemote(local, remote)) return local;
+      return remote;
+    });
+    if (pendingRoomRef.current) {
+      setPendingRoom(null);
+      setJoinFailed(false);
     }
+  }, []);
+
+  const { status: syncStatus, publishRef } = useSharedSession({
+    roomCode: activeRoom,
+    onRemoteState: handleRemoteState,
+  });
+
+  // Persist locally so a refresh resumes where you left off.
+  React.useEffect(() => {
+    if (state && state.gameStarted) saveState(state);
   }, [state]);
 
-  const handleStartGame = (players) => {
-    const newGame = buildNewGame(players);
-    setState(newGame);
+  // Broadcast our own changes to everyone else in the room.
+  React.useEffect(() => {
+    if (!state || !state.gameStarted || !state.roomCode) return;
+    if (syncStatus !== "live") return;
+    if (state.originDevice !== DEVICE_ID) return;
+    publishRef.current && publishRef.current(state);
+  }, [state, syncStatus, publishRef]);
+
+  // If we connected but no game state turned up, the room is empty/wrong.
+  React.useEffect(() => {
+    if (!pendingRoom) return;
+    if (syncStatus === "error") { setJoinFailed(true); return; }
+    if (syncStatus !== "live") return;
+    const t = setTimeout(() => setJoinFailed(true), 7000);
+    return () => clearTimeout(t);
+  }, [pendingRoom, syncStatus]);
+
+  // Every local change bumps the version so other phones know it's newer.
+  const mutate = React.useCallback((updater) => {
+    setState(prev => {
+      if (!prev) return prev;
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      if (!next) return prev;
+      return { ...next, version: (prev.version || 0) + 1, originDevice: DEVICE_ID };
+    });
+  }, []);
+
+  const handleStartGame = (players, shared) => {
+    const roomCode = shared ? makeRoomCode() : null;
+    setRoomInUrl(roomCode);
+    setState(buildNewGame(players, { roomCode }));
+    if (shared) setShowShare(true);
   };
 
-  const handleAccept = () => setState(s => ({ ...s, phase: "question", selected: null }));
-  const handleAnswer = (idx) => setState(s => ({ ...s, phase: "answered", selected: idx }));
+  const handleAccept = () => mutate(s => ({ ...s, phase: "question", selected: null }));
+  const handleAnswer = (idx) => mutate(s => ({ ...s, phase: "answered", selected: idx }));
   const handleNext = () => {
-    setState(s => {
+    mutate(s => {
       const nextIndex = s.currentIndex + 1;
       const nextId = s.order[nextIndex];
       const basePlayer = nextId !== undefined ? (s.assignments[nextId] ?? 0) : 0;
@@ -1221,7 +1642,7 @@ function App() {
   // already declined this card. If everyone has declined, force a final pick
   // (no more passing) so the game can't loop forever.
   const handlePass = () => {
-    setState(s => {
+    mutate(s => {
       const current = s.currentPlayerIndex;
       const newDeclined = [...(s.declined || []), current];
       const pool = s.players.map((_, i) => i).filter(i => !newDeclined.includes(i));
@@ -1237,22 +1658,34 @@ function App() {
   };
 
   const handleResetProgress = () => {
-    setState(s => {
-      const fresh = buildNewGame(s.players);
-      return fresh;
-    });
+    mutate(s => buildNewGame(s.players, { roomCode: s.roomCode }));
     setShowSettings(false);
   };
 
   const handleNewGame = () => {
     clearState();
+    setRoomInUrl(null);
     setState(null);
+    setPendingRoom(null);
+    setJoinFailed(false);
     setShowSettings(false);
   };
 
   const handleReplaySamePlayers = () => {
-    setState(s => buildNewGame(s.players));
+    mutate(s => buildNewGame(s.players, { roomCode: s.roomCode }));
   };
+
+  // ── Joining someone else's room ──
+  if (pendingRoom) {
+    return (
+      <JoinScreen
+        roomCode={pendingRoom}
+        status={syncStatus}
+        failed={joinFailed}
+        onCancel={handleNewGame}
+      />
+    );
+  }
 
   // ── No game in progress → Setup screen ──
   if (!state || !state.gameStarted) {
@@ -1291,11 +1724,22 @@ function App() {
 
   return (
     <div className="app">
+      {showShare && state.roomCode && (
+        <SharePanel roomCode={state.roomCode} onClose={() => setShowShare(false)} />
+      )}
+
       <div className="header">
         <h1>🍺 Joe's Stag Do Quiz</h1>
         <p>drink up, lads</p>
         <button className="gear-btn" onClick={() => setShowSettings(true)}>⚙️</button>
       </div>
+
+      {state.roomCode && (
+        <div className="conn-row">
+          <ConnectionPill status={syncStatus} roomCode={state.roomCode} />
+          <button className="invite-btn" onClick={() => setShowShare(true)}>Invite</button>
+        </div>
+      )}
 
       <div className="progress-wrap">
         <div className="progress-label">Question {state.currentIndex + 1} of {state.order.length}</div>
